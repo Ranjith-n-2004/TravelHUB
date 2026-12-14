@@ -12,6 +12,7 @@ export type ActiveWorkspace =
 interface HeaderNavProps {
   activeView: ActiveWorkspace;
   onNavigate: (view: ActiveWorkspace) => void;
+  onGoHome: () => void;
   user: UserProfile;
   authLoading: boolean;
   onSignOut: () => void;
@@ -30,6 +31,7 @@ const PUBLIC_NAV_BY_ROLE: Record<'traveller' | 'operator', { id: ActiveWorkspace
 export function HeaderNav({
   activeView,
   onNavigate,
+  onGoHome,
   user,
   authLoading,
   onSignOut,
@@ -37,23 +39,29 @@ export function HeaderNav({
   const [mobileOpen, setMobileOpen] = useState(false);
   const effectiveRole = user.role === 'operator' ? 'operator' : 'traveller';
   const navItems = PUBLIC_NAV_BY_ROLE[effectiveRole];
-  const defaultWorkspace = navItems[0].id;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090D16]/95 backdrop-blur border-b border-white/10">
+    <header className="sticky top-0 z-40 bg-[#0A1D15]/95 backdrop-blur border-b border-[#D4AF37]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href={`#${defaultWorkspace}`}
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate(defaultWorkspace);
+        {/* Zone 1: Single-line Brand Wordmark & Emblem — clicking takes directly to homepage */}
+        <button
+          type="button"
+          onClick={() => {
+            onGoHome();
             setMobileOpen(false);
           }}
-          className="font-display text-xl font-bold tracking-tight bg-gradient-to-r from-white via-teal-200 to-emerald-300 bg-clip-text text-transparent whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400"
+          aria-label="TravelHub Home"
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] rounded-md"
         >
-          TravelHub
-        </a>
+          <img
+            src="/assets/aistudio/image_827d317e.png"
+            alt=""
+            className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/40"
+          />
+          <span className="font-display text-xl font-bold tracking-tight bg-gradient-to-r from-[#F6F0E4] via-[#E5C466] to-[#D4AF37] bg-clip-text text-transparent group-hover:brightness-110">
+            TravelHub
+          </span>
+        </button>
 
         {/* Zone 2: Strict public role-scoped single-line navigation links */}
         <nav
@@ -68,10 +76,10 @@ export function HeaderNav({
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-400 ${
+                className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] ${
                   isActive
-                    ? 'border-teal-400 text-white font-semibold'
-                    : 'border-transparent text-slate-400 hover:text-white hover:border-white/25'
+                    ? 'border-[#D4AF37] text-[#F6F0E4] font-semibold'
+                    : 'border-transparent text-[#B8BFA9] hover:text-[#F6F0E4] hover:border-[#D4AF37]/40'
                 }`}
               >
                 {item.label}
@@ -87,7 +95,7 @@ export function HeaderNav({
             onClick={onSignOut}
             disabled={authLoading}
             aria-label={`Signed in as ${user.displayName}. Click to sign out`}
-            className="px-4 py-2 text-xs font-semibold text-slate-100 bg-slate-800/90 border border-white/15 rounded-lg hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer max-w-[200px] truncate"
+            className="px-4 py-2 text-xs font-semibold text-[#F6F0E4] bg-[#10291F] border border-[#D4AF37]/30 rounded-lg hover:bg-[#16372A] transition-colors whitespace-nowrap shrink-0 cursor-pointer max-w-[200px] truncate"
           >
             {user.displayName} · Sign out
           </button>
@@ -98,7 +106,7 @@ export function HeaderNav({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden p-2 text-slate-300 rounded-lg hover:bg-white/10 cursor-pointer"
+              className="md:hidden p-2 text-[#D6CFC0] rounded-lg hover:bg-[#10291F] cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -109,7 +117,7 @@ export function HeaderNav({
       {mobileOpen && navItems.length > 1 && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-white/10 bg-[#0F172A] px-4 py-3 flex flex-col gap-1"
+          className="md:hidden border-t border-[#D4AF37]/20 bg-[#0D231A] px-4 py-3 flex flex-col gap-1"
         >
           {navItems.map((item) => {
             const isActive = activeView === item.id;
@@ -123,8 +131,8 @@ export function HeaderNav({
                 }}
                 className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap ${
                   isActive
-                    ? 'bg-teal-500/15 text-teal-300 font-semibold'
-                    : 'text-slate-300 hover:bg-white/5'
+                    ? 'bg-[#D4AF37]/15 text-[#DFBE58] font-semibold'
+                    : 'text-[#D6CFC0] hover:bg-[#143326]'
                 }`}
               >
                 {item.label}

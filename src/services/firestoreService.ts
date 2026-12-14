@@ -50,6 +50,11 @@ function normalizeTimestamp(val: unknown): string {
   return new Date().toISOString();
 }
 
+function isBootstrapAdminEmail(email: string): boolean {
+  const configured = (import.meta.env.VITE_ADMIN_EMAIL || '').trim().toLowerCase();
+  return Boolean(configured && email.trim().toLowerCase() === configured);
+}
+
 export async function ensureUserProfile(
   uid: string,
   displayName: string,
@@ -60,7 +65,7 @@ export async function ensureUserProfile(
   try {
     const ref = doc(db, 'users', uid);
     const snap = await getDoc(ref);
-    const isBootstrapAdmin = email === 'ranjithgowda7114@gmail.com';
+    const isBootstrapAdmin = isBootstrapAdminEmail(email);
 
     if (snap.exists()) {
       const data = snap.data();
@@ -136,7 +141,7 @@ export async function verifyAdminSession(
   displayName: string,
   email: string,
 ): Promise<{ authorized: boolean; profile: UserProfile | null }> {
-  const isBootstrapAdmin = email === 'ranjithgowda7114@gmail.com';
+  const isBootstrapAdmin = isBootstrapAdminEmail(email);
   try {
     const adminSnap = await getDoc(doc(db, 'admins', uid));
     if (!isBootstrapAdmin && !adminSnap.exists()) {

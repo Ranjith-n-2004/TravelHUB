@@ -15,14 +15,14 @@ export function DestinationArtwork({
   alt,
   title,
   subtitle,
-  accentTone = 'from-teal-900 to-slate-900',
+  accentTone = 'from-[#123526] to-[#081610]',
   className = 'w-full h-48',
 }: DestinationArtworkProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   if (imageUrl && !imgFailed) {
     return (
-      <div className={`relative overflow-hidden bg-slate-900 ${className}`}>
+      <div className={`relative overflow-hidden bg-[#081711] ${className}`}>
         <img
           src={imageUrl}
           alt={alt}

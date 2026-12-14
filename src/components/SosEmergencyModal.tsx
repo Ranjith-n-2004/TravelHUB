@@ -134,7 +134,7 @@ export function SosEmergencyModal({
       aria-modal="true"
       aria-labelledby="sos-modal-title"
     >
-      <div className="bg-[#0F172A] text-slate-100 w-full max-w-xl rounded-2xl border border-rose-500/40 overflow-hidden">
+      <div className="bg-[#0D231A] text-[#F6F0E4] w-full max-w-xl rounded-2xl border border-rose-500/40 overflow-hidden shadow-2xl">
         <div className="px-6 py-4 bg-rose-700 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="w-5 h-5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function SosEmergencyModal({
           {step === 'confirm' ? (
             <>
               <div className="p-4 bg-rose-950/50 border border-rose-500/40 rounded-xl space-y-2">
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-[#F6F0E4]">
                   Active Trip: {trip.title} ({booking.bookingCode})
                 </p>
                 <p className="text-sm text-rose-100 leading-relaxed">
@@ -164,9 +164,9 @@ export function SosEmergencyModal({
                 </p>
               </div>
 
-              <div className="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+              <div className="text-xs text-[#D6CFC0] space-y-1.5 leading-relaxed">
                 <p>• We never continuously track your location without consent.</p>
-                <p>• Recording an SOS alerts TravelHub &amp; Agency teams—you will still get direct call buttons for <strong className="text-white">{contacts.emergencyServicesNumber}</strong> Emergency Services.</p>
+                <p>• Recording an SOS alerts TravelHub &amp; Agency teams—you will still get direct call buttons for <strong className="text-[#F6F0E4]">{contacts.emergencyServicesNumber}</strong> Emergency Services.</p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -181,7 +181,7 @@ export function SosEmergencyModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-3 px-4 bg-slate-800 border border-white/15 text-slate-100 text-sm font-semibold rounded-xl hover:bg-slate-700 cursor-pointer"
+                  className="py-3 px-4 bg-[#10291F] border border-[#D4AF37]/25 text-[#F6F0E4] text-sm font-semibold rounded-xl hover:bg-[#16372A] cursor-pointer"
                 >
                   Cancel (Accidental Tap)
                 </button>
@@ -191,7 +191,7 @@ export function SosEmergencyModal({
             <div className="space-y-5">
               {/* Direct Calling Options */}
               <div className="space-y-2.5">
-                <p className="text-xs font-semibold text-slate-400">
+                <p className="text-xs font-semibold text-[#B8BFA9]">
                   Step 1 — Direct Emergency Calling
                 </p>
                 <a
@@ -209,76 +209,76 @@ export function SosEmergencyModal({
                 <a
                   href={`tel:${contacts.agencyEmergencyPhone}`}
                   onClick={() => void handleDialClick(`Called Agency Emergency Helpline (${contacts.agencyEmergencyPhone})`)}
-                  className="w-full py-3 px-4 bg-[#131C2E] border border-white/15 text-white rounded-xl font-semibold text-sm flex items-center justify-between gap-3 hover:bg-slate-800 transition-colors"
+                  className="w-full py-3 px-4 bg-[#10291F] border border-[#D4AF37]/25 text-[#F6F0E4] rounded-xl font-semibold text-sm flex items-center justify-between gap-3 hover:bg-[#16372A] transition-colors"
                 >
                   <span className="flex items-center gap-2 text-left">
-                    <Phone className="w-4 h-4 text-teal-400 shrink-0" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#DFBE58] shrink-0" aria-hidden="true" />
                     Call Agency Help Line ({contacts.agencyName})
                   </span>
-                  <span className="font-mono text-xs text-teal-300 whitespace-nowrap shrink-0">{contacts.agencyEmergencyPhone}</span>
+                  <span className="font-mono text-xs text-[#DFBE58] whitespace-nowrap shrink-0">{contacts.agencyEmergencyPhone}</span>
                 </a>
 
                 <a
                   href={`tel:${contacts.travelhubSupportNumber}`}
                   onClick={() => void handleDialClick(`Called TravelHub Support (${contacts.travelhubSupportNumber})`)}
-                  className="w-full py-3 px-4 bg-[#090D16] border border-white/15 text-white rounded-xl font-semibold text-sm flex items-center justify-between gap-3 hover:bg-slate-800 transition-colors"
+                  className="w-full py-3 px-4 bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] rounded-xl font-semibold text-sm flex items-center justify-between gap-3 hover:bg-[#16372A] transition-colors"
                 >
                   <span className="flex items-center gap-2 text-left">
-                    <Phone className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#8FE3B6] shrink-0" aria-hidden="true" />
                     Call TravelHub Support
                   </span>
-                  <span className="font-mono text-xs text-cyan-300 whitespace-nowrap shrink-0">{contacts.travelhubSupportNumber}</span>
+                  <span className="font-mono text-xs text-[#8FE3B6] whitespace-nowrap shrink-0">{contacts.travelhubSupportNumber}</span>
                 </a>
               </div>
 
               {/* GPS Location Status */}
-              <div className="p-4 border border-white/10 rounded-xl bg-[#131C2E] space-y-2">
+              <div className="p-4 border border-[#D4AF37]/20 rounded-xl bg-[#10291F] space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-teal-400" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-[#F6F0E4] flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#DFBE58]" aria-hidden="true" />
                     Location Sharing Status
                   </span>
-                  <span className="text-xs font-mono font-semibold text-amber-300">
+                  <span className="text-xs font-mono font-semibold text-[#DFBE58]">
                     {sosRecord?.gpsStatus}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">{gpsNotice}</p>
+                <p className="text-xs text-[#D6CFC0] leading-relaxed">{gpsNotice}</p>
                 {sosRecord?.latitude !== undefined && sosRecord?.longitude !== undefined && (
                   <a
                     href={`https://www.google.com/maps?q=${sosRecord.latitude},${sosRecord.longitude}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-xs font-semibold text-teal-300 underline"
+                    className="inline-block text-xs font-semibold text-[#DFBE58] underline"
                   >
-                    Open &amp; Share Coordinates on Google Maps ({sosRecord.latitude}, {sosRecord.longitude})
+                    Open &amp; Share Coordinates on Maps ({sosRecord.latitude}, {sosRecord.longitude})
                   </a>
                 )}
               </div>
 
-              {/* Notification & Event Recording Honesty Box */}
-              <div className="p-4 border border-white/10 bg-[#131C2E] rounded-xl space-y-2">
+              {/* Notification & Event Recording Box */}
+              <div className="p-4 border border-[#D4AF37]/20 bg-[#10291F] rounded-xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white">
+                  <span className="text-xs font-semibold text-[#F6F0E4]">
                     SOS Event ID: <span className="font-mono text-rose-300">{sosRecord?.sosCode}</span>
                   </span>
-                  <span className="text-xs text-slate-300 flex items-center gap-1">
+                  <span className="text-xs text-[#D6CFC0] flex items-center gap-1">
                     {sosRecord?.supportNotified ? (
                       <>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8FE3B6]" aria-hidden="true" />
                         Teams Notified
                       </>
                     ) : (
                       <>
-                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-[#DFBE58]" aria-hidden="true" />
                         Notification Failed
                       </>
                     )}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#D6CFC0] leading-relaxed">
                   {sosRecord?.notificationStatusNote}
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#B8BFA9]">
                   Recorded actions: {actionsLogged.join(' · ')}
                 </p>
               </div>

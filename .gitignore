@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+firebase-applet-config.json
+.playwright-cli/
+.firebase/
+.aistudio/
+DRAFT_firestore.rules

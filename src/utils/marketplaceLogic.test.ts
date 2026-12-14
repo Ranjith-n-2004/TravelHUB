@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import {
   buildPlatformActivityFeed,
   calculateBookingPricing,
+  calculateDistanceMeters,
   canActivateSos,
   computeAdminOverviewMetrics,
   computeAgencyRevenueSummary,
   deriveBusFleet,
   filterAndSortTrips,
+  formatReverseGeocodedName,
   isManagementPortalPath,
   resolveActiveTripContacts,
+  resolveNearestHubName,
 } from './marketplaceLogic';
 import type {
   AdminActivityLog,
@@ -300,3 +303,20 @@ test('buildPlatformActivityFeed sorts admin logs and events newest-first', () =>
   assert.equal(feed[0].id, 'act_adm_alog_1');
   assert.equal(feed[1].kind, 'traveller_signup');
 });
+
+test('location naming and travel distance helpers resolve readable place names', () => {
+  assert.equal(resolveNearestHubName(12.9716, 77.5946), 'Bengaluru, Karnataka');
+  assert.equal(resolveNearestHubName(12.4244, 75.7382), 'Coorg (Madikeri), Karnataka');
+  assert.equal(
+    formatReverseGeocodedName(
+      { suburb: 'Indiranagar', city: 'Bengaluru', state: 'Karnataka' },
+      12.9784,
+      77.6408,
+    ),
+    'Indiranagar, Bengaluru',
+  );
+  assert.equal(formatReverseGeocodedName(undefined, 12.2958, 76.6394), 'Mysore, Karnataka');
+  const meters = calculateDistanceMeters(12.9716, 77.5946, 12.9816, 77.5946);
+  assert.ok(meters > 900 && meters < 1300);
+});
+

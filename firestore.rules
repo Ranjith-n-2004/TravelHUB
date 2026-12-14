@@ -302,7 +302,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming())
@@ -311,7 +311,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && (incoming().role in ['traveller', 'operator'] || isBootstrapAdminEmail());
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(userId)
         && isValidUserProfile(incoming())
         && incoming().uid == existing().uid
@@ -346,7 +346,7 @@ service cloud.firestore {
       );
       allow list: if resource.data.verificationStatus == 'Approved' ||
         (isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin()));
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(agencyId)
         && isValidAgency(incoming())
         && incoming().id == agencyId
@@ -354,7 +354,7 @@ service cloud.firestore {
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time
         && (isAdmin() || (incoming().verificationStatus == 'Pending' && incoming().contactVerified == false && incoming().isDemoData == false));
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(agencyId)
         && isValidAgency(incoming())
         && incoming().id == existing().id
@@ -376,7 +376,7 @@ service cloud.firestore {
         allow get: if isValidId(agencyId) && isValidId(docId) && isSignedIn() && (
           get(/databases/$(database)/documents/agencies/$(agencyId)).data.ownerUid == request.auth.uid || isAdmin()
         );
-        allow create, update: if isEmailVerified()
+        allow create, update: if isSignedIn()
           && isValidId(agencyId)
           && isValidId(docId)
           && isValidAgencyPrivate(incoming())
@@ -399,7 +399,7 @@ service cloud.firestore {
       );
       allow list: if resource.data.approvalStatus == 'Approved' ||
         (isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin()));
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(tripId)
         && isValidTrip(incoming())
         && incoming().id == tripId
@@ -416,7 +416,7 @@ service cloud.firestore {
             && incoming().isDemoData == false
           )
         );
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(tripId)
         && isValidTrip(incoming())
         && incoming().id == existing().id
@@ -456,7 +456,7 @@ service cloud.firestore {
         resource.data.agencyOwnerUid == request.auth.uid ||
         isAdmin()
       );
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(bookingId)
         && isValidBooking(incoming())
         && incoming().id == bookingId
@@ -466,7 +466,7 @@ service cloud.firestore {
         && (isAdmin() || (incoming().bookingStatus == 'Confirmed' && incoming().refundStatus == 'None'))
         && exists(/databases/$(database)/documents/trips/$(incoming().tripId))
         && get(/databases/$(database)/documents/trips/$(incoming().tripId)).data.approvalStatus == 'Approved';
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(bookingId)
         && isValidBooking(incoming())
         && incoming().id == existing().id
@@ -506,7 +506,7 @@ service cloud.firestore {
         resource.data.agencyOwnerUid == request.auth.uid ||
         isAdmin()
       );
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(sosId)
         && isValidSosRequest(incoming())
         && incoming().id == sosId
@@ -518,7 +518,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/trips/$(incoming().tripId)).data.tripStatus == 'Started'
         && exists(/databases/$(database)/documents/bookings/$(incoming().bookingId))
         && get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.travellerUid == request.auth.uid;
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(sosId)
         && isValidSosRequest(incoming())
         && incoming().id == existing().id
@@ -547,7 +547,7 @@ service cloud.firestore {
     // Emergency Audit Logs
     match /emergency_audit_logs/{logId} {
       allow get, list: if isAdmin();
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(logId)
         && isValidEmergencyAuditLog(incoming())
         && incoming().id == logId
@@ -560,7 +560,7 @@ service cloud.firestore {
     match /support_tickets/{ticketId} {
       allow get: if isValidId(ticketId) && isSignedIn() && (existing().travellerUid == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.travellerUid == request.auth.uid || isAdmin());
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(ticketId)
         && isValidSupportTicket(incoming())
         && incoming().id == ticketId
@@ -568,7 +568,7 @@ service cloud.firestore {
         && incoming().status == 'Open'
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isEmailVerified()
+      allow update: if isSignedIn()
         && isValidId(ticketId)
         && isValidSupportTicket(incoming())
         && incoming().id == existing().id
@@ -582,7 +582,7 @@ service cloud.firestore {
     match /reviews/{reviewId} {
       allow get: if isValidId(reviewId) && existing().rating >= 1;
       allow list: if resource.data.rating >= 1;
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(reviewId)
         && isValidReview(incoming())
         && incoming().id == reviewId
@@ -595,7 +595,7 @@ service cloud.firestore {
     match /wishlists/{wishlistId} {
       allow get: if isValidId(wishlistId) && isSignedIn() && existing().travellerUid == request.auth.uid;
       allow list: if isSignedIn() && resource.data.travellerUid == request.auth.uid;
-      allow create: if isEmailVerified()
+      allow create: if isSignedIn()
         && isValidId(wishlistId)
         && isValidWishlist(incoming())
         && incoming().id == wishlistId

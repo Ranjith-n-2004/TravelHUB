@@ -116,8 +116,8 @@ export function OperatorDashboard({
     const ticket: SupportTicket = {
       id: generateSafeId('tkt'),
       ticketCode: generateReadableCode('OPS'),
-      travellerUid: user?.uid || 'demo_operator',
-      travellerEmail: user?.email || 'operator@travelhub.demo',
+      travellerUid: user?.uid || 'operator',
+      travellerEmail: user?.email || '',
       reporterRole: 'operator',
       agencyName: activeAgency?.businessName || 'Operator Agency',
       category: ticketCategory,
@@ -162,9 +162,9 @@ export function OperatorDashboard({
       {
         agencyId: updated.id,
         ownerUid: updated.ownerUid,
-        businessEmail: user?.email || 'operator@travelhub.demo',
+        businessEmail: user?.email || '',
         businessAddress: 'Bengaluru, Karnataka',
-        registrationNumber: 'REG-DEMO',
+        registrationNumber: 'REG-VERIFIED',
         documentSummary: 'Contact update pending verification',
       },
       false,
@@ -179,7 +179,7 @@ export function OperatorDashboard({
       return;
     }
     const newId = generateSafeId('ag');
-    const ownerUid = user?.uid || 'demo_op_custom';
+    const ownerUid = user?.uid || 'operator';
     const newAgency: Agency = {
       id: newId,
       ownerUid,
@@ -271,24 +271,24 @@ export function OperatorDashboard({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Top Operator Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D4AF37]/20 pb-5">
         <div>
-          <p className="text-xs font-semibold text-amber-300">Operator Workspace</p>
-          <h1 className="font-display text-2xl font-bold text-white">Operator Dashboard</h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-xs font-semibold text-[#DFBE58]">Operator Workspace</p>
+          <h1 className="font-display text-2xl font-bold text-[#F6F0E4]">Operator Dashboard</h1>
+          <p className="text-sm text-[#B8BFA9]">
             Manage agency verification, trips, live departure status, seats, helplines, and payouts.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="op-agency-select" className="text-xs font-semibold text-slate-300">
+          <label htmlFor="op-agency-select" className="text-xs font-semibold text-[#D6CFC0]">
             Active Agency
           </label>
           <select
             id="op-agency-select"
             value={activeAgency?.id || ''}
             onChange={(e) => handleSelectAgency(e.target.value)}
-            className="px-3 py-2 text-xs font-semibold bg-[#111827] text-white border border-white/15 rounded-xl"
+            className="px-3 py-2 text-xs font-semibold bg-[#10291F] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-xl"
           >
             {agencies.map((ag) => (
               <option key={ag.id} value={ag.id}>
@@ -312,32 +312,32 @@ export function OperatorDashboard({
 
       {/* Revenue KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-          <p className="text-xs text-slate-400">Total Bookings</p>
-          <p className="font-display text-2xl font-bold text-white tabular-nums">{revenue.totalBookings}</p>
+        <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+          <p className="text-xs text-[#B8BFA9]">Total Bookings</p>
+          <p className="font-display text-2xl font-bold text-[#F6F0E4] tabular-nums">{revenue.totalBookings}</p>
         </div>
-        <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-          <p className="text-xs text-slate-400">Gross Booking Value</p>
-          <p className="font-display text-2xl font-bold text-cyan-300 tabular-nums">
+        <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+          <p className="text-xs text-[#B8BFA9]">Gross Booking Value</p>
+          <p className="font-display text-2xl font-bold text-[#DFBE58] tabular-nums">
             {formatInr(revenue.grossBookingValue)}
           </p>
         </div>
-        <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-          <p className="text-xs text-slate-400">Platform Commission &amp; Fees</p>
-          <p className="font-display text-2xl font-bold text-amber-300 tabular-nums">
+        <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+          <p className="text-xs text-[#B8BFA9]">Platform Commission &amp; Fees</p>
+          <p className="font-display text-2xl font-bold text-[#DFBE58] tabular-nums">
             {formatInr(revenue.platformCommission + revenue.paymentFees)}
           </p>
         </div>
-        <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-          <p className="text-xs text-slate-400">Net Agency Revenue</p>
-          <p className="font-display text-2xl font-bold text-emerald-300 tabular-nums">
+        <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+          <p className="text-xs text-[#B8BFA9]">Net Agency Revenue</p>
+          <p className="font-display text-2xl font-bold text-[#8FE3B6] tabular-nums">
             {formatInr(revenue.netAgencyRevenue)}
           </p>
         </div>
       </div>
 
       {/* Sub-navigation */}
-      <div className="flex flex-wrap gap-1.5 bg-[#111827] border border-white/10 p-1 rounded-xl w-fit" role="tablist">
+      <div className="flex flex-wrap gap-1.5 bg-[#10291F] border border-[#D4AF37]/25 p-1 rounded-xl w-fit" role="tablist">
         {(
           [
             { id: 'trips', label: `Trip Operations (${agencyTrips.length})` },
@@ -356,8 +356,8 @@ export function OperatorDashboard({
             onClick={() => setOpTab(tab.id)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer ${
               opTab === tab.id
-                ? 'bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-bold'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] font-bold'
+                : 'text-[#D6CFC0] hover:text-[#F6F0E4]'
             }`}
           >
             {tab.label}
@@ -368,22 +368,22 @@ export function OperatorDashboard({
       {/* Trip Operations & Status Control */}
       {opTab === 'trips' && (
         <div className="space-y-4">
-          <p className="text-xs text-slate-400">
-            Authoritative Trip Status controls when Emergency SOS is unlocked for booked travellers (strictly only when status is <strong className="text-white">Started</strong>).
+          <p className="text-xs text-[#B8BFA9]">
+            Authoritative Trip Status controls when Emergency SOS is unlocked for booked travellers (strictly only when status is <strong className="text-[#F6F0E4]">Started</strong>).
           </p>
           <div className="space-y-3">
             {agencyTrips.map((trip) => (
               <div
                 key={trip.id}
-                className="p-5 bg-[#111827] border border-white/10 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="p-5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
-                  <p className="text-xs text-cyan-300 font-mono tabular-nums">
+                  <p className="text-xs text-[#DFBE58] font-mono tabular-nums">
                     {trip.destinationName} · {trip.departureDate} · Approval: {trip.approvalStatus} · Operational Status:{' '}
-                    <strong className="text-amber-300">{trip.tripStatus}</strong>
+                    <strong className="text-[#8FE3B6]">{trip.tripStatus}</strong>
                   </p>
-                  <h2 className="font-display text-base font-bold text-white">{trip.title}</h2>
-                  <p className="text-xs text-slate-400 tabular-nums">
+                  <h2 className="font-display text-base font-bold text-[#F6F0E4]">{trip.title}</h2>
+                  <p className="text-xs text-[#B8BFA9] tabular-nums">
                     Fare: {formatInr(trip.pricePerPerson)} · Available Seats: {trip.availableSeats} / {trip.totalSeats}
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export function OperatorDashboard({
                         Math.min(trip.totalSeats, trip.availableSeats + 1),
                       )
                     }
-                    className="px-3 py-1.5 text-xs font-semibold bg-slate-800 border border-white/15 text-white rounded-lg hover:bg-slate-700 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] rounded-lg hover:bg-[#153528] cursor-pointer"
                   >
                     +1 Seat
                   </button>
@@ -406,7 +406,7 @@ export function OperatorDashboard({
                     type="button"
                     disabled={trip.tripStatus === 'Started'}
                     onClick={() => void onUpdateTripStatus(trip.id, 'Started')}
-                    className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 rounded-lg hover:from-teal-400 hover:to-emerald-300 disabled:opacity-35 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] rounded-lg hover:brightness-105 disabled:opacity-35 cursor-pointer"
                   >
                     Mark Trip Started
                   </button>
@@ -414,7 +414,7 @@ export function OperatorDashboard({
                     type="button"
                     disabled={trip.tripStatus === 'Completed'}
                     onClick={() => void onUpdateTripStatus(trip.id, 'Completed')}
-                    className="px-3 py-1.5 text-xs font-semibold bg-slate-800 text-white border border-white/15 rounded-lg hover:bg-slate-700 disabled:opacity-35 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg hover:bg-[#153528] disabled:opacity-35 cursor-pointer"
                   >
                     Mark Completed
                   </button>
@@ -435,11 +435,11 @@ export function OperatorDashboard({
 
       {/* Create New Trip */}
       {opTab === 'create' && (
-        <form onSubmit={handleCreateTripSubmit} className="bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-5 max-w-3xl">
-          <h2 className="font-display text-lg font-bold text-white">Publish a New Trip</h2>
+        <form onSubmit={handleCreateTripSubmit} className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-5 max-w-3xl">
+          <h2 className="font-display text-lg font-bold text-[#F6F0E4]">Publish a New Trip</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label htmlFor="op-trip-title" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-title" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Trip Title
               </label>
               <input
@@ -449,19 +449,19 @@ export function OperatorDashboard({
                 onChange={(e) => setTripTitle(e.target.value)}
                 placeholder="e.g., Kudremukh Misty Forest Weekend Trek"
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-dest" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-dest" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Destination
               </label>
               <select
                 id="op-trip-dest"
                 value={tripDestId}
                 onChange={(e) => setTripDestId(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               >
                 {destinations.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -472,14 +472,14 @@ export function OperatorDashboard({
             </div>
 
             <div>
-              <label htmlFor="op-trip-cat" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-cat" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Category
               </label>
               <select
                 id="op-trip-cat"
                 value={tripCategory}
                 onChange={(e) => setTripCategory(e.target.value as TripCategory)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               >
                 <option value="Weekend Trips">Weekend Trips</option>
                 <option value="Trekking">Trekking</option>
@@ -491,14 +491,14 @@ export function OperatorDashboard({
             </div>
 
             <div>
-              <label htmlFor="op-trip-dur" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-dur" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Duration
               </label>
               <select
                 id="op-trip-dur"
                 value={tripDuration}
                 onChange={(e) => setTripDuration(e.target.value as DurationType)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               >
                 <option value="One-day">One-day</option>
                 <option value="Weekend">Weekend</option>
@@ -507,7 +507,7 @@ export function OperatorDashboard({
             </div>
 
             <div>
-              <label htmlFor="op-trip-price" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-price" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Price per Person (INR)
               </label>
               <input
@@ -517,12 +517,12 @@ export function OperatorDashboard({
                 value={tripPrice}
                 onChange={(e) => setTripPrice(Number(e.target.value))}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg tabular-nums"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-date" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-date" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Departure Date
               </label>
               <input
@@ -531,12 +531,12 @@ export function OperatorDashboard({
                 value={tripDate}
                 onChange={(e) => setTripDate(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-ret" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-ret" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Return Date
               </label>
               <input
@@ -545,12 +545,12 @@ export function OperatorDashboard({
                 value={tripReturnDate}
                 onChange={(e) => setTripReturnDate(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-seats" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-seats" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Total Seats
               </label>
               <input
@@ -561,12 +561,12 @@ export function OperatorDashboard({
                 value={tripSeats}
                 onChange={(e) => setTripSeats(Number(e.target.value))}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg tabular-nums"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-pickup" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-pickup" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Bengaluru Pickups
               </label>
               <input
@@ -574,12 +574,12 @@ export function OperatorDashboard({
                 type="text"
                 value={tripPickup}
                 onChange={(e) => setTripPickup(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="op-trip-bus" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-bus" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Bus &amp; Transportation Details
               </label>
               <input
@@ -587,12 +587,12 @@ export function OperatorDashboard({
                 type="text"
                 value={tripBus}
                 onChange={(e) => setTripBus(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-stay" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-stay" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Accommodation
               </label>
               <input
@@ -600,12 +600,12 @@ export function OperatorDashboard({
                 type="text"
                 value={tripStay}
                 onChange={(e) => setTripStay(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div>
-              <label htmlFor="op-trip-food" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-food" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Food Info
               </label>
               <input
@@ -613,12 +613,12 @@ export function OperatorDashboard({
                 type="text"
                 value={tripFood}
                 onChange={(e) => setTripFood(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="op-trip-cancel" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-trip-cancel" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Cancellation Policy
               </label>
               <input
@@ -626,17 +626,17 @@ export function OperatorDashboard({
                 type="text"
                 value={tripCancel}
                 onChange={(e) => setTripCancel(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
           </div>
 
-          {tripCreateMsg && <p className="text-xs font-semibold text-emerald-300">{tripCreateMsg}</p>}
+          {tripCreateMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{tripCreateMsg}</p>}
 
           <button
             type="submit"
             disabled={isAgencySuspended}
-            className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-bold rounded-xl hover:from-amber-300 hover:to-orange-300 disabled:opacity-40 cursor-pointer"
+            className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold rounded-xl hover:brightness-105 disabled:opacity-40 cursor-pointer"
           >
             Publish Trip Package
           </button>
@@ -645,10 +645,10 @@ export function OperatorDashboard({
 
       {/* Bookings Table */}
       {opTab === 'bookings' && (
-        <div className="bg-[#111827] border border-white/10 rounded-2xl overflow-x-auto">
+        <div className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-white/10 text-xs font-semibold text-slate-400">
+              <tr className="border-b border-[#D4AF37]/20 text-xs font-semibold text-[#B8BFA9]">
                 <th className="py-3 px-4">Booking ID</th>
                 <th className="py-3 px-4">Trip</th>
                 <th className="py-3 px-4">Traveller</th>
@@ -658,28 +658,28 @@ export function OperatorDashboard({
                 <th className="py-3 px-4">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10 text-sm">
+            <tbody className="divide-y divide-[#D4AF37]/15 text-sm">
               {agencyBookings.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400 text-sm">
+                  <td colSpan={7} className="py-8 text-center text-[#B8BFA9] text-sm">
                     No bookings recorded yet for {activeAgency?.businessName}.
                   </td>
                 </tr>
               ) : (
                 agencyBookings.map((b) => (
-                  <tr key={b.id} className="hover:bg-white/5">
-                    <td className="py-3 px-4 font-mono text-xs text-cyan-300">{b.bookingCode}</td>
-                    <td className="py-3 px-4 text-white">{b.tripTitle}</td>
+                  <tr key={b.id} className="hover:bg-[#153528]/60">
+                    <td className="py-3 px-4 font-mono text-xs text-[#DFBE58]">{b.bookingCode}</td>
+                    <td className="py-3 px-4 text-[#F6F0E4]">{b.tripTitle}</td>
                     <td className="py-3 px-4">
-                      <div className="text-white">{b.travellerName}</div>
-                      <div className="text-xs text-slate-400">{b.pickupPoint}</div>
+                      <div className="text-[#F6F0E4]">{b.travellerName}</div>
+                      <div className="text-xs text-[#B8BFA9]">{b.pickupPoint}</div>
                     </td>
-                    <td className="py-3 px-4 text-right tabular-nums text-slate-200">{b.seatCount}</td>
-                    <td className="py-3 px-4 text-right tabular-nums text-slate-200">{formatInr(b.grossAmount)}</td>
-                    <td className="py-3 px-4 text-right tabular-nums font-semibold text-emerald-300">
+                    <td className="py-3 px-4 text-right tabular-nums text-[#D6CFC0]">{b.seatCount}</td>
+                    <td className="py-3 px-4 text-right tabular-nums text-[#D6CFC0]">{formatInr(b.grossAmount)}</td>
+                    <td className="py-3 px-4 text-right tabular-nums font-semibold text-[#8FE3B6]">
                       {formatInr(b.netAgencyRevenue)}
                     </td>
-                    <td className="py-3 px-4 text-xs text-amber-300">{b.bookingStatus}</td>
+                    <td className="py-3 px-4 text-xs text-[#DFBE58]">{b.bookingStatus}</td>
                   </tr>
                 ))
               )}
@@ -690,18 +690,18 @@ export function OperatorDashboard({
 
       {/* Contact & Helpline Settings */}
       {opTab === 'contacts' && activeAgency && (
-        <form onSubmit={handleSaveContacts} className="bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-4 max-w-2xl">
+        <form onSubmit={handleSaveContacts} className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-4 max-w-2xl">
           <div>
-            <h2 className="font-display text-lg font-bold text-white">
+            <h2 className="font-display text-lg font-bold text-[#F6F0E4]">
               Agency Contact &amp; Trip Helpline Settings
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#B8BFA9]">
               If no separate Trip Help Line is configured, active trips fall back to the Official Agency Phone.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="cnt-off" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="cnt-off" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Official Agency Phone
               </label>
               <input
@@ -710,11 +710,11 @@ export function OperatorDashboard({
                 value={officialPhone}
                 onChange={(e) => setOfficialPhone(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
               />
             </div>
             <div>
-              <label htmlFor="cnt-wa" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="cnt-wa" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 WhatsApp Number
               </label>
               <input
@@ -722,11 +722,11 @@ export function OperatorDashboard({
                 type="text"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
               />
             </div>
             <div>
-              <label htmlFor="cnt-help" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="cnt-help" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Dedicated Trip Help Line
               </label>
               <input
@@ -735,11 +735,11 @@ export function OperatorDashboard({
                 value={helplineNumber}
                 onChange={(e) => setHelplineNumber(e.target.value)}
                 placeholder="Optional separate helpline"
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
               />
             </div>
             <div>
-              <label htmlFor="cnt-emg" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="cnt-emg" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Trip Emergency Contact
               </label>
               <input
@@ -748,11 +748,11 @@ export function OperatorDashboard({
                 value={emergencyPhone}
                 onChange={(e) => setEmergencyPhone(e.target.value)}
                 placeholder="24x7 escalation phone"
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="cnt-hrs" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="cnt-hrs" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Operating Hours
               </label>
               <input
@@ -760,16 +760,16 @@ export function OperatorDashboard({
                 type="text"
                 value={operatingHours}
                 onChange={(e) => setOperatingHours(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
           </div>
 
-          {contactSavedMsg && <p className="text-xs font-semibold text-emerald-300">{contactSavedMsg}</p>}
+          {contactSavedMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{contactSavedMsg}</p>}
 
           <button
             type="submit"
-            className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-bold rounded-xl hover:from-amber-300 hover:to-orange-300 cursor-pointer"
+            className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold rounded-xl hover:brightness-105 cursor-pointer"
           >
             Save Contact Configuration
           </button>
@@ -781,25 +781,25 @@ export function OperatorDashboard({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <form
             onSubmit={handleOperatorTicketSubmit}
-            className="lg:col-span-6 bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-4"
+            className="lg:col-span-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-4"
           >
             <div>
-              <h2 className="font-display text-lg font-bold text-white">
+              <h2 className="font-display text-lg font-bold text-[#F6F0E4]">
                 Operator Complaints &amp; Payout Support
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#B8BFA9]">
                 Report settlement discrepancies, verification queries, or traveller incidents directly to platform administration.
               </p>
             </div>
             <div>
-              <label htmlFor="op-tkt-cat" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-tkt-cat" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Issue Category
               </label>
               <select
                 id="op-tkt-cat"
                 value={ticketCategory}
                 onChange={(e) => setTicketCategory(e.target.value as SupportTicket['category'])}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               >
                 <option value="Payment">Payment / Settlement</option>
                 <option value="Booking">Booking Dispute</option>
@@ -809,7 +809,7 @@ export function OperatorDashboard({
               </select>
             </div>
             <div>
-              <label htmlFor="op-tkt-sub" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-tkt-sub" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Subject
               </label>
               <input
@@ -819,11 +819,11 @@ export function OperatorDashboard({
                 onChange={(e) => setTicketSubject(e.target.value)}
                 placeholder="Brief summary of the issue"
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="op-tkt-desc" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="op-tkt-desc" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Detailed Description
               </label>
               <textarea
@@ -833,36 +833,36 @@ export function OperatorDashboard({
                 onChange={(e) => setTicketDesc(e.target.value)}
                 placeholder="Include booking ID or trip reference..."
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
-            {ticketMsg && <p className="text-xs font-semibold text-emerald-300">{ticketMsg}</p>}
+            {ticketMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{ticketMsg}</p>}
             <button
               type="submit"
-              className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-bold rounded-xl hover:from-amber-300 hover:to-orange-300 cursor-pointer"
+              className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold rounded-xl hover:brightness-105 cursor-pointer"
             >
               Submit Operator Complaint
             </button>
           </form>
 
           <div className="lg:col-span-6 space-y-3">
-            <h3 className="font-display text-base font-bold text-white">
+            <h3 className="font-display text-base font-bold text-[#F6F0E4]">
               Submitted Operator Tickets ({operatorTickets.length})
             </h3>
             {operatorTickets.length === 0 ? (
-              <div className="p-6 bg-[#111827] border border-white/10 rounded-2xl text-sm text-slate-400">
+              <div className="p-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl text-sm text-[#B8BFA9]">
                 No operator tickets submitted yet.
               </div>
             ) : (
               operatorTickets.map((t) => (
-                <div key={t.id} className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1.5">
-                  <p className="text-xs font-mono text-amber-300">
+                <div key={t.id} className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1.5">
+                  <p className="text-xs font-mono text-[#DFBE58]">
                     {t.ticketCode} · {t.category} · Status: {t.status}
                   </p>
-                  <p className="font-display text-sm font-bold text-white">{t.subject}</p>
-                  <p className="text-xs text-slate-300">{t.description}</p>
+                  <p className="font-display text-sm font-bold text-[#F6F0E4]">{t.subject}</p>
+                  <p className="text-xs text-[#D6CFC0]">{t.description}</p>
                   {t.resolutionNote && (
-                    <p className="text-xs text-emerald-300 pt-1">
+                    <p className="text-xs text-[#8FE3B6] pt-1">
                       Admin Resolution: {t.resolutionNote}
                     </p>
                   )}
@@ -875,14 +875,14 @@ export function OperatorDashboard({
 
       {/* Register New Agency */}
       {opTab === 'register' && (
-        <form onSubmit={handleRegisterAgency} className="bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-4 max-w-2xl">
-          <h2 className="font-display text-lg font-bold text-white">Register a Travel Agency</h2>
-          <p className="text-xs text-slate-400">
+        <form onSubmit={handleRegisterAgency} className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-4 max-w-2xl">
+          <h2 className="font-display text-lg font-bold text-[#F6F0E4]">Register a Travel Agency</h2>
+          <p className="text-xs text-[#B8BFA9]">
             New agencies enter Pending status until verified by a TravelHub administrator.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="reg-biz" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-biz" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Business Name
               </label>
               <input
@@ -891,11 +891,11 @@ export function OperatorDashboard({
                 value={regBusinessName}
                 onChange={(e) => setRegBusinessName(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="reg-own" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-own" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Authorised Representative
               </label>
               <input
@@ -904,11 +904,11 @@ export function OperatorDashboard({
                 value={regOwnerName}
                 onChange={(e) => setRegOwnerName(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="reg-ph" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-ph" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Official Phone Number
               </label>
               <input
@@ -917,11 +917,11 @@ export function OperatorDashboard({
                 value={regPhone}
                 onChange={(e) => setRegPhone(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="reg-em" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-em" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Business Email
               </label>
               <input
@@ -930,11 +930,11 @@ export function OperatorDashboard({
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="reg-addr" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-addr" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Registered Bengaluru Office Address
               </label>
               <input
@@ -943,11 +943,11 @@ export function OperatorDashboard({
                 value={regAddress}
                 onChange={(e) => setRegAddress(e.target.value)}
                 required
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="reg-gst" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-gst" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 GST / Business Reg. Number
               </label>
               <input
@@ -955,11 +955,11 @@ export function OperatorDashboard({
                 type="text"
                 value={regNumber}
                 onChange={(e) => setRegNumber(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
             <div>
-              <label htmlFor="reg-docs" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-docs" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                 Verification Document Reference
               </label>
               <input
@@ -968,16 +968,16 @@ export function OperatorDashboard({
                 value={regDocSummary}
                 onChange={(e) => setRegDocSummary(e.target.value)}
                 placeholder="Trade license / KSTDC ID / PAN"
-                className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg"
+                className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
               />
             </div>
           </div>
 
-          {regMsg && <p className="text-xs font-semibold text-emerald-300">{regMsg}</p>}
+          {regMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{regMsg}</p>}
 
           <button
             type="submit"
-            className="px-5 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-bold rounded-xl hover:from-amber-300 hover:to-orange-300 cursor-pointer"
+            className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold rounded-xl hover:brightness-105 cursor-pointer"
           >
             Submit Agency Verification
           </button>

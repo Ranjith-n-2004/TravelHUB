@@ -30,14 +30,14 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-neutral-200 rounded-xl p-6 space-y-4">
-            <h2 className="text-lg font-semibold text-neutral-900">Something interrupted your session</h2>
-            <p className="text-sm text-neutral-600 leading-relaxed">{this.state.message}</p>
+        <div className="min-h-screen bg-[#0A1D15] text-[#F6F0E4] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-[#10291F] border border-[#D4AF37]/30 rounded-2xl p-6 space-y-4 shadow-2xl">
+            <h2 className="font-display text-lg font-bold text-[#F6F0E4]">Something interrupted your session</h2>
+            <p className="text-sm text-[#D6CFC0] leading-relaxed">{this.state.message}</p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: '' })}
-              className="px-4 py-2 text-sm font-medium bg-teal-700 text-white rounded-lg hover:bg-teal-800 transition-colors"
+              className="px-4 py-2 text-xs font-bold bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] rounded-xl hover:brightness-105 transition-all cursor-pointer"
             >
               Return to TravelHub
             </button>

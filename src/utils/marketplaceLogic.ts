@@ -407,3 +407,85 @@ export function buildPlatformActivityFeed(params: {
 
   return items.sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 }
+
+const KARNATAKA_CORRIDOR_HUBS: { name: string; lat: number; lng: number }[] = [
+  { name: 'Bengaluru, Karnataka', lat: 12.9716, lng: 77.5946 },
+  { name: 'Nandi Hills, Karnataka', lat: 13.3702, lng: 77.6835 },
+  { name: 'Ramanagara, Karnataka', lat: 12.7209, lng: 77.2816 },
+  { name: 'Mandya, Karnataka', lat: 12.5218, lng: 76.8951 },
+  { name: 'Mysore, Karnataka', lat: 12.2958, lng: 76.6394 },
+  { name: 'Hassan, Karnataka', lat: 13.0033, lng: 76.1004 },
+  { name: 'Sakleshpur, Karnataka', lat: 12.9442, lng: 75.7866 },
+  { name: 'Coorg (Madikeri), Karnataka', lat: 12.4244, lng: 75.7382 },
+  { name: 'Chikmagalur, Karnataka', lat: 13.3161, lng: 75.7720 },
+  { name: 'Kudremukh, Karnataka', lat: 13.1280, lng: 75.2528 },
+  { name: 'Wayanad, Kerala', lat: 11.6854, lng: 76.1320 },
+  { name: 'Ooty, Tamil Nadu', lat: 11.4102, lng: 76.6950 },
+  { name: 'Hampi, Karnataka', lat: 15.3350, lng: 76.4600 },
+  { name: 'Dandeli, Karnataka', lat: 15.2361, lng: 74.6173 },
+  { name: 'Gokarna, Karnataka', lat: 14.5479, lng: 74.3188 },
+];
+
+export function calculateDistanceMeters(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
+  const R = 6371000;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+export function resolveNearestHubName(lat: number, lng: number): string {
+  let closestName = 'Active Travel Route';
+  let closestDist = Infinity;
+  for (const hub of KARNATAKA_CORRIDOR_HUBS) {
+    const dist = calculateDistanceMeters(lat, lng, hub.lat, hub.lng);
+    if (dist < closestDist) {
+      closestDist = dist;
+      closestName = hub.name;
+    }
+  }
+  if (closestDist <= 25000) return closestName;
+  if (closestDist <= 120000) return `Near ${closestName}`;
+  return `${lat.toFixed(2)}°N, ${lng.toFixed(2)}°E`;
+}
+
+export function formatReverseGeocodedName(
+  address:
+    | {
+        suburb?: string;
+        neighbourhood?: string;
+        village?: string;
+        town?: string;
+        city?: string;
+        county?: string;
+        state_district?: string;
+        state?: string;
+      }
+    | undefined,
+  lat: number,
+  lng: number,
+): string {
+  if (!address) return resolveNearestHubName(lat, lng);
+  const locality =
+    address.neighbourhood ||
+    address.suburb ||
+    address.village ||
+    address.town ||
+    address.city ||
+    address.county;
+  const region = address.city && locality !== address.city
+    ? address.city
+    : address.state_district || address.state;
+  const parts = [locality, region].filter(Boolean);
+  if (parts.length > 0) return parts.join(', ');
+  return resolveNearestHubName(lat, lng);
+}
+

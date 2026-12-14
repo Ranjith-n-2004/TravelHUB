@@ -77,13 +77,13 @@ export function UserDashboard({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D4AF37]/20 pb-5">
         <div>
-          <p className="text-xs font-semibold text-teal-300">Traveller Workspace</p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
+          <p className="text-xs font-semibold text-[#DFBE58]">Traveller Workspace</p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F6F0E4]">
             Welcome back, {user.displayName}
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#B8BFA9]">
             Track upcoming departures, saved destinations, personal emergency contacts, and support activity.
           </p>
         </div>
@@ -91,7 +91,7 @@ export function UserDashboard({
         <button
           type="button"
           onClick={() => onNavigate('explore')}
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 text-xs font-bold hover:from-teal-400 hover:to-emerald-300 cursor-pointer whitespace-nowrap"
+          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold hover:brightness-105 cursor-pointer whitespace-nowrap"
         >
           Browse New Trips
         </button>
@@ -99,39 +99,39 @@ export function UserDashboard({
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-[#111827] border border-white/10 space-y-1.5">
-          <p className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Ticket className="w-3.5 h-3.5 text-teal-400" aria-hidden="true" />
+        <div className="p-5 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-1.5">
+          <p className="text-xs text-[#B8BFA9] flex items-center gap-1.5">
+            <Ticket className="w-3.5 h-3.5 text-[#DFBE58]" aria-hidden="true" />
             Confirmed Bookings
           </p>
-          <p className="font-display text-2xl font-bold text-white tabular-nums">
+          <p className="font-display text-2xl font-bold text-[#F6F0E4] tabular-nums">
             {activeBookings.length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#111827] border border-white/10 space-y-1.5">
-          <p className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+        <div className="p-5 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-1.5">
+          <p className="text-xs text-[#B8BFA9] flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-[#DFBE58]" aria-hidden="true" />
             Total Trip Spend
           </p>
-          <p className="font-display text-2xl font-bold text-emerald-300 tabular-nums">
+          <p className="font-display text-2xl font-bold text-[#8FE3B6] tabular-nums">
             {formatInr(totalSpend)}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#111827] border border-white/10 space-y-1.5">
-          <p className="text-xs text-slate-400 flex items-center gap-1.5">
+        <div className="p-5 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-1.5">
+          <p className="text-xs text-[#B8BFA9] flex items-center gap-1.5">
             <Heart className="w-3.5 h-3.5 text-rose-400" aria-hidden="true" />
             Saved Wishlist
           </p>
-          <p className="font-display text-2xl font-bold text-white tabular-nums">
+          <p className="font-display text-2xl font-bold text-[#F6F0E4] tabular-nums">
             {wishlistTrips.length}
           </p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#111827] border border-white/10 space-y-1.5">
-          <p className="text-xs text-slate-400 flex items-center gap-1.5">
-            <LifeBuoy className="w-3.5 h-3.5 text-cyan-400" aria-hidden="true" />
+        <div className="p-5 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-1.5">
+          <p className="text-xs text-[#B8BFA9] flex items-center gap-1.5">
+            <LifeBuoy className="w-3.5 h-3.5 text-[#DFBE58]" aria-hidden="true" />
             Open Support Tickets
           </p>
-          <p className="font-display text-2xl font-bold text-cyan-300 tabular-nums">
+          <p className="font-display text-2xl font-bold text-[#DFBE58] tabular-nums">
             {openTickets}
           </p>
         </div>
@@ -141,35 +141,35 @@ export function UserDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-7 space-y-6">
           {/* Next Trip Card */}
-          <section className="p-6 rounded-2xl bg-[#111827] border border-white/10 space-y-4">
+          <section className="p-6 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-white">Next Scheduled Departure</h2>
+              <h2 className="font-display text-lg font-bold text-[#F6F0E4]">Next Scheduled Departure</h2>
               <button
                 type="button"
                 onClick={() => onNavigate('mytrips')}
-                className="text-xs font-semibold text-teal-300 hover:text-teal-200 underline cursor-pointer"
+                className="text-xs font-semibold text-[#DFBE58] hover:text-[#F2D980] underline cursor-pointer"
               >
                 Open My Trips &amp; Safety
               </button>
             </div>
 
             {nextBooking ? (
-              <div className="space-y-4 pt-2 border-t border-white/10">
+              <div className="space-y-4 pt-2 border-t border-[#D4AF37]/15">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="text-xs font-mono text-cyan-300 tabular-nums">
+                    <p className="text-xs font-mono text-[#DFBE58] tabular-nums">
                       {nextBooking.bookingCode} · {nextBooking.destinationName} · Status:{' '}
                       {nextTrip?.tripStatus || 'Upcoming'}
                     </p>
-                    <h3 className="font-display text-lg font-bold text-white">
+                    <h3 className="font-display text-lg font-bold text-[#F6F0E4]">
                       {nextBooking.tripTitle}
                     </h3>
-                    <p className="text-xs text-slate-300 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                    <p className="text-xs text-[#D6CFC0] flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#DFBE58] shrink-0" aria-hidden="true" />
                       Pickup: {nextBooking.pickupPoint} · Departs {nextBooking.departureDate}
                     </p>
                   </div>
-                  <p className="font-display text-lg font-bold text-emerald-300 tabular-nums">
+                  <p className="font-display text-lg font-bold text-[#8FE3B6] tabular-nums">
                     {formatInr(nextBooking.grossAmount)}
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export function UserDashboard({
                     <button
                       type="button"
                       onClick={() => onSelectTrip(nextTrip)}
-                      className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-white cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-[#081711] hover:bg-[#153528] border border-[#D4AF37]/25 text-xs font-semibold text-[#F6F0E4] cursor-pointer"
                     >
                       View Itinerary &amp; Agency Info
                     </button>
@@ -187,19 +187,19 @@ export function UserDashboard({
                   <button
                     type="button"
                     onClick={() => onNavigate('mytrips')}
-                    className="px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/30 text-xs font-semibold text-teal-200 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-xs font-semibold text-[#DFBE58] cursor-pointer"
                   >
                     Manage Booking &amp; SOS
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="py-6 text-sm text-slate-400 space-y-3 border-t border-white/10">
+              <div className="py-6 text-sm text-[#B8BFA9] space-y-3 border-t border-[#D4AF37]/15">
                 <p>You have no upcoming trips booked yet.</p>
                 <button
                   type="button"
                   onClick={() => onNavigate('explore')}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#081711] hover:bg-[#153528] border border-[#D4AF37]/25 text-xs font-semibold text-[#F6F0E4] cursor-pointer"
                 >
                   Explore Bengaluru Trips
                 </button>
@@ -208,21 +208,21 @@ export function UserDashboard({
           </section>
 
           {/* Wishlist Quick Grid */}
-          <section className="p-6 rounded-2xl bg-[#111827] border border-white/10 space-y-4">
+          <section className="p-6 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-white">
+              <h2 className="font-display text-lg font-bold text-[#F6F0E4]">
                 Saved Trips ({wishlistTrips.length})
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigate('destinations')}
-                className="text-xs font-semibold text-cyan-300 hover:text-cyan-200 underline cursor-pointer"
+                className="text-xs font-semibold text-[#DFBE58] hover:text-[#F2D980] underline cursor-pointer"
               >
                 Explore Destinations
               </button>
             </div>
             {wishlistTrips.length === 0 ? (
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#B8BFA9]">
                 Tap the heart icon on any trip card to keep shortlist options handy here.
               </p>
             ) : (
@@ -232,13 +232,13 @@ export function UserDashboard({
                     key={t.id}
                     type="button"
                     onClick={() => onSelectTrip(t)}
-                    className="text-left p-4 rounded-xl bg-[#131C2E] border border-white/10 hover:border-teal-400/50 transition-colors cursor-pointer space-y-1"
+                    className="text-left p-4 rounded-xl bg-[#0D231A] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 transition-colors cursor-pointer space-y-1"
                   >
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#B8BFA9]">
                       {t.destinationName} · {t.durationLabel}
                     </p>
-                    <p className="font-display text-sm font-bold text-white truncate">{t.title}</p>
-                    <p className="text-xs font-mono font-semibold text-emerald-300 tabular-nums">
+                    <p className="font-display text-sm font-bold text-[#F6F0E4] truncate">{t.title}</p>
+                    <p className="text-xs font-mono font-semibold text-[#8FE3B6] tabular-nums">
                       {formatInr(t.pricePerPerson)}
                     </p>
                   </button>
@@ -252,21 +252,21 @@ export function UserDashboard({
         <div className="lg:col-span-5">
           <form
             onSubmit={handleSubmit}
-            className="p-6 rounded-2xl bg-[#111827] border border-white/10 space-y-4"
+            className="p-6 rounded-2xl bg-[#10291F] border border-[#D4AF37]/20 space-y-4"
           >
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-teal-400" aria-hidden="true" />
+              <ShieldCheck className="w-5 h-5 text-[#DFBE58]" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-lg font-bold text-white">
+                <h2 className="font-display text-lg font-bold text-[#F6F0E4]">
                   Traveller &amp; Safety Profile
                 </h2>
-                <p className="text-xs text-slate-400">{user.email}</p>
+                <p className="text-xs text-[#B8BFA9]">{user.email}</p>
               </div>
             </div>
 
-            <div className="space-y-3 pt-2 border-t border-white/10">
+            <div className="space-y-3 pt-2 border-t border-[#D4AF37]/15">
               <div>
-                <label htmlFor="ud-name" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="ud-name" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                   Full Name
                 </label>
                 <input
@@ -275,12 +275,12 @@ export function UserDashboard({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   required
-                  className="w-full px-3 py-2 text-sm bg-[#090D16] border border-white/15 rounded-lg text-white focus:outline-2 focus:outline-teal-400"
+                  className="w-full px-3 py-2 text-sm bg-[#081711] border border-[#D4AF37]/25 rounded-lg text-[#F6F0E4] focus:outline-2 focus:outline-[#D4AF37]"
                 />
               </div>
 
               <div>
-                <label htmlFor="ud-phone" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="ud-phone" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                   Mobile Number
                 </label>
                 <input
@@ -289,12 +289,12 @@ export function UserDashboard({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98450 00000"
-                  className="w-full px-3 py-2 text-sm bg-[#090D16] border border-white/15 rounded-lg text-white font-mono focus:outline-2 focus:outline-teal-400"
+                  className="w-full px-3 py-2 text-sm bg-[#081711] border border-[#D4AF37]/25 rounded-lg text-[#F6F0E4] font-mono focus:outline-2 focus:outline-[#D4AF37]"
                 />
               </div>
 
               <div>
-                <label htmlFor="ud-emg-name" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="ud-emg-name" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                   Personal Emergency Contact Name
                 </label>
                 <input
@@ -303,12 +303,12 @@ export function UserDashboard({
                   value={emgName}
                   onChange={(e) => setEmgName(e.target.value)}
                   placeholder="Family member or trusted friend"
-                  className="w-full px-3 py-2 text-sm bg-[#090D16] border border-white/15 rounded-lg text-white focus:outline-2 focus:outline-teal-400"
+                  className="w-full px-3 py-2 text-sm bg-[#081711] border border-[#D4AF37]/25 rounded-lg text-[#F6F0E4] focus:outline-2 focus:outline-[#D4AF37]"
                 />
               </div>
 
               <div>
-                <label htmlFor="ud-emg-phone" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="ud-emg-phone" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                   Personal Emergency Contact Phone
                 </label>
                 <input
@@ -317,17 +317,17 @@ export function UserDashboard({
                   value={emgPhone}
                   onChange={(e) => setEmgPhone(e.target.value)}
                   placeholder="+91 98450 11111"
-                  className="w-full px-3 py-2 text-sm bg-[#090D16] border border-white/15 rounded-lg text-white font-mono focus:outline-2 focus:outline-teal-400"
+                  className="w-full px-3 py-2 text-sm bg-[#081711] border border-[#D4AF37]/25 rounded-lg text-[#F6F0E4] font-mono focus:outline-2 focus:outline-[#D4AF37]"
                 />
               </div>
             </div>
 
-            {savedMsg && <p className="text-xs font-semibold text-emerald-300">{savedMsg}</p>}
+            {savedMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{savedMsg}</p>}
 
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 text-xs font-bold hover:from-teal-400 hover:to-emerald-300 cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold hover:brightness-105 cursor-pointer"
             >
               {saving ? 'Saving Profile...' : 'Save Traveller Profile'}
             </button>

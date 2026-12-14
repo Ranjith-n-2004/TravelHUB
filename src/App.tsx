@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { auth, db, logOut, signInWithGoogle } from './lib/firebase';
+import {
+  auth,
+  db,
+  logOut,
+  mapAuthErrorMessage,
+  signInWithEmail,
+  signInWithGoogle,
+  signUpWithEmail,
+} from './lib/firebase';
 import {
   adminUpdateAgencyVerification,
   adminUpdateBookingStatus,
@@ -67,10 +75,19 @@ import type {
   TripOperationalStatus,
   UserProfile,
 } from './types/marketplace';
-import { generateSafeId, isManagementPortalPath } from './utils/marketplaceLogic';
+import {
+  formatReverseGeocodedName,
+  generateSafeId,
+  isManagementPortalPath,
+  resolveNearestHubName,
+} from './utils/marketplaceLogic';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LiveLocationBar, type LiveLocationState } from './components/LiveLocationBar';
-import { LoginPortal, type PublicLoginRole } from './components/LoginPortal';
+import {
+  LoginPortal,
+  type EmailAuthPayload,
+  type PublicLoginRole,
+} from './components/LoginPortal';
 import { HeaderNav, type ActiveWorkspace } from './components/HeaderNav';
 import { ExploreView } from './components/ExploreView';
 import { DestinationDetailModal } from './components/DestinationDetailModal';
@@ -98,48 +115,14 @@ function defaultWorkspaceForPublicRole(role: PublicLoginRole): ActiveWorkspace {
   return role === 'operator' ? 'operator' : 'explore';
 }
 
-const DEMO_SESSION_KEY = 'travelhub_demo_role';
-
-const DEMO_PROFILE_BY_ROLE: Record<PublicLoginRole, UserProfile> = {
-  traveller: {
-    uid: 'demo_traveller',
-    displayName: 'Demo Traveller',
-    email: 'traveller@travelhub.demo',
-    phone: '+91 98450 21210',
-    role: 'traveller',
-    accountStatus: 'Active',
-  },
-  operator: {
-    uid: 'demo_operator',
-    displayName: 'Demo Operator',
-    email: 'operator@travelhub.demo',
-    phone: '+91 80 4120 9900',
-    role: 'operator',
-    accountStatus: 'Active',
-    agencyId: 'ag_sahyadri',
-  },
-};
-
-function readInitialDemoUser(): UserProfile | null {
-  if (typeof window === 'undefined') return null;
-  const saved = window.sessionStorage.getItem(DEMO_SESSION_KEY);
-  if (saved === 'traveller' || saved === 'operator') {
-    return DEMO_PROFILE_BY_ROLE[saved];
-  }
-  return null;
-}
-
 function TravelHubApp() {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/',
   );
   const isPortalRoute = isManagementPortalPath(pathname);
 
-  const [user, setUser] = useState<UserProfile | null>(() => readInitialDemoUser());
-  const [activeView, setActiveView] = useState<ActiveWorkspace>(() => {
-    const initial = readInitialDemoUser();
-    return initial?.role === 'operator' ? 'operator' : 'explore';
-  });
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [activeView, setActiveView] = useState<ActiveWorkspace>('explore');
   const [fbSession, setFbSession] = useState<{
     uid: string;
     displayName: string;
@@ -153,9 +136,12 @@ function TravelHubApp() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const pendingPublicRoleRef = useRef<PublicLoginRole | null>(null);
+  const pendingDisplayNameRef = useRef<string | null>(null);
 
-  // Live location state shown at the top of the public website
-  const [liveLocation, setLiveLocation] = useState<LiveLocationState>({ status: 'idle' });
+  // Live location state pinned at the top of the website (place name only, no lat/lng or auto-refresh)
+  const [liveLocation, setLiveLocation] = useState<LiveLocationState>({
+    status: 'idle',
+  });
 
   // Marketplace & Admin data state
   const [allUsers, setAllUsers] = useState<UserProfile[]>([]);
@@ -197,31 +183,75 @@ function TravelHubApp() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const canWriteFirestore = Boolean(user && !user.uid.startsWith('demo_') && isFirestoreSynced);
+  const canWriteFirestore = Boolean(user && isFirestoreSynced);
   const canWriteAdminFirestore = Boolean(adminUser && adminPortalStatus === 'authorized');
 
-  const handleRefreshLocation = () => {
+  const handleRefreshLocation = useCallback(() => {
     if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
       setLiveLocation({ status: 'unavailable' });
       return;
     }
-    setLiveLocation((prev) => ({ ...prev, status: 'locating' }));
+
+    setLiveLocation((prev) =>
+      prev.status === 'granted' ? prev : { ...prev, status: 'locating' },
+    );
+
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLiveLocation({
-          status: 'granted',
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
-          accuracyMeters: pos.coords.accuracy,
-          updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const fallbackPlace = resolveNearestHubName(lat, lng);
+        const timeStr = new Date().toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
         });
+
+        setLiveLocation((prev) => ({
+          status: 'granted',
+          latitude: lat,
+          longitude: lng,
+          locationName: prev.locationName || fallbackPlace,
+          accuracyMeters: pos.coords.accuracy,
+          updatedAt: timeStr,
+        }));
+
+        try {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 4000);
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(
+              lat,
+            )}&lon=${encodeURIComponent(lng)}&zoom=14`,
+            {
+              signal: controller.signal,
+              headers: { Accept: 'application/json' },
+            },
+          );
+          window.clearTimeout(timer);
+          if (response.ok) {
+            const payload = (await response.json()) as {
+              address?: Record<string, string | undefined>;
+            };
+            const resolvedName = formatReverseGeocodedName(payload.address, lat, lng);
+            setLiveLocation((prev) =>
+              prev.status === 'granted' ? { ...prev, locationName: resolvedName } : prev,
+            );
+          }
+        } catch {
+          // Offline or throttled geocoder cleanly falls back to Karnataka corridor hub name
+          setLiveLocation((prev) =>
+            prev.status === 'granted'
+              ? { ...prev, locationName: prev.locationName || fallbackPlace }
+              : prev,
+          );
+        }
       },
       () => {
         setLiveLocation({ status: 'denied' });
       },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 },
     );
-  };
+  }, []);
 
   const hydrateAdminData = useCallback(async () => {
     setAdminRefreshing(true);
@@ -245,7 +275,7 @@ function TravelHubApp() {
     }
   }, [notify]);
 
-  // Load initial public catalog once on mount (only needed on public marketplace)
+  // Load initial public catalog once on mount
   useEffect(() => {
     let active = true;
     fetchPublicCatalog().then((res) => {
@@ -266,14 +296,17 @@ function TravelHubApp() {
     const unsub = onAuthStateChanged(auth, (fbUser) => {
       if (!fbUser) {
         setFbSession(null);
-        setUser((prev) => (prev?.uid.startsWith('demo_') ? prev : null));
+        setUser(null);
         setAdminUser(null);
         setAuthReady(true);
         return;
       }
+      const resolvedName =
+        pendingDisplayNameRef.current || fbUser.displayName || fbUser.email?.split('@')[0] || 'Traveller';
+      pendingDisplayNameRef.current = null;
       setFbSession({
         uid: fbUser.uid,
-        displayName: fbUser.displayName || 'User',
+        displayName: resolvedName,
         email: fbUser.email || '',
       });
     });
@@ -287,8 +320,7 @@ function TravelHubApp() {
     if (isPortalRoute) {
       if (!fbSession) {
         setAdminUser(null);
-        // Any simulated demo session attempting to access /management-portal/ receives 403 Forbidden
-        setAdminPortalStatus(user ? 'forbidden' : 'unauthenticated');
+        setAdminPortalStatus('unauthenticated');
         setAuthReady(true);
         return;
       }
@@ -396,19 +428,56 @@ function TravelHubApp() {
     return () => {
       active = false;
     };
-  }, [fbSession, isPortalRoute, hydrateAdminData, user?.uid]);
+  }, [fbSession, isPortalRoute, hydrateAdminData]);
+
+  const handlePublicEmailAuth = async (payload: EmailAuthPayload) => {
+    setAuthError(null);
+    pendingPublicRoleRef.current = payload.role;
+    pendingDisplayNameRef.current = payload.mode === 'signup' ? payload.fullName : null;
+    setAuthLoading(true);
+    try {
+      if (payload.mode === 'signup') {
+        await signUpWithEmail(payload.fullName, payload.email, payload.password);
+        notify(`Welcome to TravelHub, ${payload.fullName}.`);
+      } else {
+        await signInWithEmail(payload.email, payload.password);
+      }
+    } catch (err) {
+      pendingPublicRoleRef.current = null;
+      pendingDisplayNameRef.current = null;
+      const msg = mapAuthErrorMessage(err);
+      setAuthError(msg);
+      notify(msg);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
 
   const handlePublicGoogleLogin = async (role: PublicLoginRole) => {
     setAuthError(null);
     pendingPublicRoleRef.current = role;
+    pendingDisplayNameRef.current = null;
     setAuthLoading(true);
     try {
       await signInWithGoogle();
     } catch (err) {
       pendingPublicRoleRef.current = null;
-      const msg = err instanceof Error ? err.message : 'Google Sign-In cancelled or blocked.';
+      const msg = mapAuthErrorMessage(err);
       setAuthError(msg);
       notify(msg);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleAdminEmailLogin = async (email: string, password: string) => {
+    setAuthError(null);
+    setAuthLoading(true);
+    try {
+      await signInWithEmail(email, password);
+    } catch (err) {
+      const msg = mapAuthErrorMessage(err);
+      setAuthError(msg);
     } finally {
       setAuthLoading(false);
     }
@@ -420,33 +489,16 @@ function TravelHubApp() {
     try {
       await signInWithGoogle();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Admin authentication cancelled or blocked.';
+      const msg = mapAuthErrorMessage(err);
       setAuthError(msg);
     } finally {
       setAuthLoading(false);
     }
   };
 
-  const handlePublicDemoLogin = (role: PublicLoginRole) => {
-    setAuthError(null);
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem(DEMO_SESSION_KEY, role);
-    }
-    const nextUser =
-      role === 'operator'
-        ? { ...DEMO_PROFILE_BY_ROLE.operator, agencyId: agencies[0]?.id || 'ag_sahyadri' }
-        : DEMO_PROFILE_BY_ROLE.traveller;
-    setUser(nextUser);
-    setActiveView(defaultWorkspaceForPublicRole(role));
-    notify(`Signed in as ${nextUser.displayName}.`);
-  };
-
   const handleSignOut = async () => {
     setAuthLoading(true);
     try {
-      if (typeof window !== 'undefined') {
-        window.sessionStorage.removeItem(DEMO_SESSION_KEY);
-      }
       if (auth.currentUser) {
         await logOut();
       }
@@ -475,6 +527,25 @@ function TravelHubApp() {
     if (user.role === 'operator' && view !== 'operator') return;
     if (user.role === 'traveller' && view === 'operator') return;
     setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGoHome = () => {
+    setSelectedDestination(null);
+    setSelectedTrip(null);
+    setBookingTrip(null);
+    setAuthError(null);
+    if (isPortalRoute) {
+      navigateToPath('/');
+    }
+    if (user) {
+      if (user.role === 'operator') {
+        setActiveView('operator');
+      } else {
+        setFilters(INITIAL_FILTERS);
+        setActiveView('explore');
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -508,7 +579,7 @@ function TravelHubApp() {
     >,
   ) => {
     if (!user) return;
-    if (!user.uid.startsWith('demo_') && authReady) {
+    if (authReady) {
       await updateUserProfileInFirestore(user.uid, updates);
     }
     setUser((prev) => (prev ? { ...prev, ...updates } : prev));
@@ -520,7 +591,7 @@ function TravelHubApp() {
     setWishlistIds((prev) =>
       currentlySaved ? prev.filter((id) => id !== tripId) : [...prev, tripId],
     );
-    if (user && !user.uid.startsWith('demo_') && authReady) {
+    if (user && authReady) {
       await toggleWishlistInFirestore(user.uid, tripId, currentlySaved);
     }
   };
@@ -598,8 +669,8 @@ function TravelHubApp() {
     const log: EmergencyActionLog = {
       id: generateSafeId('elog'),
       sosId: sos.id,
-      actorUid: user?.uid || 'demo_traveller',
-      actorEmail: user?.email || 'traveller@travelhub.demo',
+      actorUid: user?.uid || 'traveller',
+      actorEmail: user?.email || '',
       action: 'SOS Activated',
       note: `GPS: ${sos.gpsStatus}. ${sos.notificationStatusNote}`,
       createdAt: new Date().toISOString(),
@@ -619,8 +690,8 @@ function TravelHubApp() {
     const log: EmergencyActionLog = {
       id: generateSafeId('elog'),
       sosId,
-      actorUid: user?.uid || 'demo_traveller',
-      actorEmail: user?.email || 'traveller@travelhub.demo',
+      actorUid: user?.uid || 'traveller',
+      actorEmail: user?.email || '',
       action: actionLabel,
       note: 'Direct call link tapped by traveller',
       createdAt: new Date().toISOString(),
@@ -672,11 +743,11 @@ function TravelHubApp() {
       id: generateSafeId('rev'),
       tripId,
       agencyId,
-      travellerUid: user?.uid || 'demo_traveller',
-      travellerName: user?.displayName || 'Demo Traveller',
+      travellerUid: user?.uid || 'traveller',
+      travellerName: user?.displayName || 'Verified Traveller',
       rating,
       comment,
-      isDemoData: !user || user.uid.startsWith('demo_'),
+      isDemoData: false,
       createdAt: new Date().toISOString(),
     };
     if (canWriteFirestore) {
@@ -869,7 +940,7 @@ function TravelHubApp() {
             <div
               role="status"
               aria-live="polite"
-              className="fixed bottom-5 right-5 z-50 bg-[#111827] text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl border border-cyan-500/30 max-w-sm"
+              className="fixed bottom-5 right-5 z-50 bg-[#10291F] text-[#F6F0E4] text-xs font-medium px-4 py-3 rounded-xl shadow-2xl border border-[#D4AF37]/40 max-w-sm"
             >
               {toastMessage}
             </div>
@@ -910,7 +981,8 @@ function TravelHubApp() {
         authLoading={authLoading}
         authError={authError}
         currentEmail={fbSession?.email || user?.email || null}
-        onAdminGoogleLogin={() => void handleAdminGoogleLogin()}
+        onAdminEmailLogin={handleAdminEmailLogin}
+        onAdminGoogleLogin={handleAdminGoogleLogin}
         onSignOut={() => void handleSignOut()}
         onReturnHome={() => navigateToPath('/')}
       />
@@ -921,14 +993,20 @@ function TravelHubApp() {
   const publicUser = user && user.role !== 'admin' ? user : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D16] text-slate-100">
-      {/* Live Location Bar pinned at the very top of the website */}
-      <LiveLocationBar location={liveLocation} onRefreshLocation={handleRefreshLocation} />
+    <div className="min-h-screen flex flex-col bg-[#0A1D15] text-[#F6F0E4]">
+      {/* Top Bar with TravelHub Homepage Action & Live Location Place Name */}
+      <LiveLocationBar
+        location={liveLocation}
+        showBrand={!publicUser}
+        onGoHome={handleGoHome}
+        onRefreshLocation={handleRefreshLocation}
+      />
 
       {publicUser && (
         <HeaderNav
           activeView={activeView}
           onNavigate={handleNavigate}
+          onGoHome={handleGoHome}
           user={publicUser}
           authLoading={authLoading}
           onSignOut={() => void handleSignOut()}
@@ -939,7 +1017,7 @@ function TravelHubApp() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 bg-[#111827] text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl border border-teal-500/30 max-w-sm"
+          className="fixed bottom-5 right-5 z-50 bg-[#10291F] text-[#F6F0E4] text-xs font-medium px-4 py-3 rounded-xl shadow-2xl border border-[#D4AF37]/40 max-w-sm"
         >
           {toastMessage}
         </div>
@@ -950,8 +1028,8 @@ function TravelHubApp() {
           <LoginPortal
             authLoading={authLoading}
             authError={authError}
-            onGoogleLogin={(role) => void handlePublicGoogleLogin(role)}
-            onDemoLogin={handlePublicDemoLogin}
+            onEmailAuth={handlePublicEmailAuth}
+            onGoogleSignIn={handlePublicGoogleLogin}
           />
         ) : (
           <>
@@ -1024,10 +1102,10 @@ function TravelHubApp() {
         )}
       </main>
 
-      <footer className="bg-[#0B1120] border-t border-white/10 py-8 px-4 sm:px-6 mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <footer className="bg-[#081610] border-t border-[#D4AF37]/20 py-8 px-4 sm:px-6 mt-auto">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#C8C0AF]">
           <div className="space-y-1">
-            <p className="font-display font-bold text-white text-sm">TravelHub</p>
+            <p className="font-display font-bold text-[#F6F0E4] text-sm">TravelHub</p>
             <p>
               Departing Bengaluru · Multi-vendor travel discovery &amp; trip booking across Karnataka and South India.
             </p>
@@ -1039,7 +1117,7 @@ function TravelHubApp() {
               <button
                 type="button"
                 onClick={() => handleNavigate('mytrips')}
-                className="underline text-teal-300 hover:text-teal-200 cursor-pointer"
+                className="underline text-[#DFBE58] hover:text-[#F2D980] cursor-pointer"
               >
                 My Trips &amp; Support
               </button>

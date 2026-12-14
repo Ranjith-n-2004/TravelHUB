@@ -368,28 +368,28 @@ export function AdminDashboard({
   const revenueBase = Math.max(1, metrics.grossRevenue + metrics.refundedAmount);
 
   return (
-    <div className="min-h-screen bg-[#090D16] text-slate-100 flex">
+    <div className="min-h-screen bg-[#0A1D15] text-[#F6F0E4] flex">
       {/* Desktop Sidebar (260px) & Mobile Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#0B1120] border-r border-white/10 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#081610] border-r border-[#D4AF37]/20 flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 border-b border-white/10 flex items-center justify-between">
+        <div className="h-16 px-5 border-b border-[#D4AF37]/20 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#DFBE58] flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-display text-sm font-bold text-white leading-tight">TravelHub</p>
-              <p className="text-[11px] font-medium text-cyan-300 leading-tight">Admin Portal</p>
+              <p className="font-display text-sm font-bold text-[#F6F0E4] leading-tight">TravelHub</p>
+              <p className="text-[11px] font-medium text-[#DFBE58] leading-tight">Admin Portal</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
-            className="lg:hidden p-1.5 text-slate-400 hover:text-white cursor-pointer"
+            className="lg:hidden p-1.5 text-[#B8BFA9] hover:text-[#F6F0E4] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -415,8 +415,8 @@ export function AdminDashboard({
                 }}
                 className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+                    ? 'bg-[#D4AF37]/15 text-[#DFBE58] border border-[#D4AF37]/35'
+                    : 'text-[#D6CFC0] hover:text-[#F6F0E4] hover:bg-[#10291F] border border-transparent'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -434,16 +434,16 @@ export function AdminDashboard({
         </nav>
 
         {/* Admin Profile & Secure Logout */}
-        <div className="p-4 border-t border-white/10 space-y-3 bg-[#090D16]/60">
+        <div className="p-4 border-t border-[#D4AF37]/20 space-y-3 bg-[#07130E]">
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-white truncate">{user.displayName}</p>
-            <p className="text-[11px] font-mono text-slate-400 truncate">{user.email}</p>
-            <p className="text-[11px] text-emerald-300">Verified Administrator</p>
+            <p className="text-xs font-bold text-[#F6F0E4] truncate">{user.displayName}</p>
+            <p className="text-[11px] font-mono text-[#B8BFA9] truncate">{user.email}</p>
+            <p className="text-[11px] text-[#8FE3B6]">Verified Administrator</p>
           </div>
           <button
             type="button"
             onClick={onLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#10291F] hover:bg-[#16372A] border border-[#D4AF37]/25 text-xs font-semibold text-[#F6F0E4] cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
             Secure Logout
@@ -462,21 +462,21 @@ export function AdminDashboard({
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Breadcrumb Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[#090D16]/95 backdrop-blur border-b border-white/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-[#0A1D15]/95 backdrop-blur border-b border-[#D4AF37]/20 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-lg bg-[#111827] border border-white/10 text-slate-200 cursor-pointer"
+              className="lg:hidden p-2 rounded-lg bg-[#10291F] border border-[#D4AF37]/25 text-[#F6F0E4] cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div className="min-w-0">
-              <p className="text-[11px] font-mono text-slate-400 truncate">
+              <p className="text-[11px] font-mono text-[#B8BFA9] truncate">
                 Management Portal / {activeSectionMeta.label}
               </p>
-              <h1 className="font-display text-lg font-bold text-white truncate">
+              <h1 className="font-display text-lg font-bold text-[#F6F0E4] truncate">
                 {activeSectionMeta.label}
               </h1>
             </div>
@@ -487,9 +487,9 @@ export function AdminDashboard({
               type="button"
               disabled={refreshingData}
               onClick={() => void onRefreshData()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-200 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#10291F] hover:bg-[#16372A] border border-[#D4AF37]/25 text-xs font-semibold text-[#F6F0E4] cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshingData ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#DFBE58] ${refreshingData ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span className="hidden sm:inline">{refreshingData ? 'Syncing...' : 'Refresh DB'}</span>
             </button>
             <button
@@ -508,22 +508,22 @@ export function AdminDashboard({
           {section === 'overview' && (
             <div className="space-y-6">
               {!isFirestoreSynced && (
-                <div className="p-4 bg-[#111827] border border-cyan-500/30 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/30 rounded-2xl flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-0.5">
-                    <p className="text-xs font-bold text-cyan-300">Firestore Initial Seed Available</p>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs font-bold text-[#DFBE58]">Firestore Initial Seed Available</p>
+                    <p className="text-xs text-[#D6CFC0]">
                       Publish the initial Bengaluru agencies, trips, and platform configuration into Cloud Firestore.
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    {seedMsg && <span className="text-xs font-semibold text-emerald-300">{seedMsg}</span>}
+                    {seedMsg && <span className="text-xs font-semibold text-[#8FE3B6]">{seedMsg}</span>}
                     <button
                       type="button"
                       onClick={async () => {
                         await onSeedFirestore();
                         setSeedMsg('Catalog seeded to Firestore.');
                       }}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 text-xs font-bold cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold cursor-pointer"
                     >
                       Seed Catalog to Firestore
                     </button>
@@ -533,51 +533,51 @@ export function AdminDashboard({
 
               {/* 8 Core KPIs */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Registered Travellers</p>
-                  <p className="font-display text-2xl font-bold text-white tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Registered Travellers</p>
+                  <p className="font-display text-2xl font-bold text-[#F6F0E4] tabular-nums">
                     {metrics.totalTravellers}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Registered Operators</p>
-                  <p className="font-display text-2xl font-bold text-amber-300 tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Registered Operators</p>
+                  <p className="font-display text-2xl font-bold text-[#DFBE58] tabular-nums">
                     {metrics.totalOperators}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Registered Buses</p>
-                  <p className="font-display text-2xl font-bold text-cyan-300 tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Registered Buses</p>
+                  <p className="font-display text-2xl font-bold text-[#DFBE58] tabular-nums">
                     {metrics.totalRegisteredBuses}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Total Bookings</p>
-                  <p className="font-display text-2xl font-bold text-white tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Total Bookings</p>
+                  <p className="font-display text-2xl font-bold text-[#F6F0E4] tabular-nums">
                     {metrics.totalBookings}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Active Trips</p>
-                  <p className="font-display text-2xl font-bold text-emerald-300 tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Active Trips</p>
+                  <p className="font-display text-2xl font-bold text-[#8FE3B6] tabular-nums">
                     {metrics.activeTrips}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Completed Trips</p>
-                  <p className="font-display text-2xl font-bold text-slate-200 tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Completed Trips</p>
+                  <p className="font-display text-2xl font-bold text-[#D6CFC0] tabular-nums">
                     {metrics.completedTrips}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Cancelled Bookings</p>
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Cancelled Bookings</p>
                   <p className="font-display text-2xl font-bold text-rose-300 tabular-nums">
                     {metrics.cancelledBookings}
                   </p>
                 </div>
-                <div className="p-4 bg-[#111827] border border-white/10 rounded-xl space-y-1">
-                  <p className="text-xs text-slate-400">Gross Revenue</p>
-                  <p className="font-display text-2xl font-bold text-emerald-300 tabular-nums">
+                <div className="p-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                  <p className="text-xs text-[#B8BFA9]">Gross Revenue</p>
+                  <p className="font-display text-2xl font-bold text-[#8FE3B6] tabular-nums">
                     {formatInr(metrics.grossRevenue)}
                   </p>
                 </div>
@@ -585,25 +585,25 @@ export function AdminDashboard({
 
               {/* Revenue & Operational Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-6 p-6 bg-[#111827] border border-white/10 rounded-2xl space-y-4">
+                <div className="lg:col-span-6 p-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
-                      <BarChart3 className="w-4 h-4 text-cyan-300" aria-hidden="true" />
+                    <h2 className="font-display text-base font-bold text-[#F6F0E4] flex items-center gap-2">
+                      <BarChart3 className="w-4 h-4 text-[#DFBE58]" aria-hidden="true" />
                       Revenue Overview
                     </h2>
-                    <span className="text-xs font-mono text-slate-400">Live Firestore Split</span>
+                    <span className="text-xs font-mono text-[#B8BFA9]">Live Firestore Split</span>
                   </div>
                   <div className="space-y-3 text-xs">
                     {[
                       {
                         label: 'Net Agency Payouts',
                         amount: metrics.netAgencyPayouts,
-                        barClass: 'bg-emerald-400',
+                        barClass: 'bg-[#8FE3B6]',
                       },
                       {
                         label: 'Platform Commission',
                         amount: metrics.platformCommission,
-                        barClass: 'bg-cyan-400',
+                        barClass: 'bg-[#DFBE58]',
                       },
                       {
                         label: 'Refunded Amount',
@@ -615,12 +615,12 @@ export function AdminDashboard({
                       return (
                         <div key={row.label} className="space-y-1.5">
                           <div className="flex justify-between">
-                            <span className="text-slate-300">{row.label}</span>
-                            <span className="font-mono font-bold text-white tabular-nums">
+                            <span className="text-[#D6CFC0]">{row.label}</span>
+                            <span className="font-mono font-bold text-[#F6F0E4] tabular-nums">
                               {formatInr(row.amount)}
                             </span>
                           </div>
-                          <div className="h-2 rounded-full bg-[#090D16] overflow-hidden">
+                          <div className="h-2 rounded-full bg-[#081711] overflow-hidden">
                             <div
                               className={`h-full rounded-full ${row.barClass}`}
                               style={{ width: `${pct}%` }}
@@ -632,12 +632,12 @@ export function AdminDashboard({
                   </div>
                 </div>
 
-                <div className="lg:col-span-6 p-6 bg-[#111827] border border-white/10 rounded-2xl space-y-4">
+                <div className="lg:col-span-6 p-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-base font-bold text-white">
+                    <h2 className="font-display text-base font-bold text-[#F6F0E4]">
                       Fleet &amp; Trip Lifecycle Distribution
                     </h2>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">
+                    <span className="text-xs font-mono text-[#B8BFA9] tabular-nums">
                       {trips.length} Total Trips
                     </span>
                   </div>
@@ -646,17 +646,17 @@ export function AdminDashboard({
                       {
                         label: 'Ongoing (Started)',
                         count: trips.filter((t) => t.tripStatus === 'Started').length,
-                        barClass: 'bg-teal-400',
+                        barClass: 'bg-[#8FE3B6]',
                       },
                       {
                         label: 'Upcoming',
                         count: trips.filter((t) => t.tripStatus === 'Upcoming').length,
-                        barClass: 'bg-amber-400',
+                        barClass: 'bg-[#DFBE58]',
                       },
                       {
                         label: 'Completed',
                         count: trips.filter((t) => t.tripStatus === 'Completed').length,
-                        barClass: 'bg-sky-400',
+                        barClass: 'bg-[#F6F0E4]',
                       },
                       {
                         label: 'Cancelled',
@@ -668,12 +668,12 @@ export function AdminDashboard({
                       return (
                         <div key={row.label} className="space-y-1.5">
                           <div className="flex justify-between">
-                            <span className="text-slate-300">{row.label}</span>
-                            <span className="font-mono font-bold text-white tabular-nums">
+                            <span className="text-[#D6CFC0]">{row.label}</span>
+                            <span className="font-mono font-bold text-[#F6F0E4] tabular-nums">
                               {row.count} ({pct}%)
                             </span>
                           </div>
-                          <div className="h-2 rounded-full bg-[#090D16] overflow-hidden">
+                          <div className="h-2 rounded-full bg-[#081711] overflow-hidden">
                             <div
                               className={`h-full rounded-full ${row.barClass}`}
                               style={{ width: `${pct}%` }}
@@ -690,14 +690,14 @@ export function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <form
                   onSubmit={handleSaveConfig}
-                  className="lg:col-span-6 bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-4"
+                  className="lg:col-span-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-4"
                 >
-                  <h2 className="font-display text-base font-bold text-white">
+                  <h2 className="font-display text-base font-bold text-[#F6F0E4]">
                     Platform Commission &amp; Global Contacts
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="adm-comm" className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="adm-comm" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                         Platform Commission (%)
                       </label>
                       <input
@@ -708,11 +708,11 @@ export function AdminDashboard({
                         step={0.5}
                         value={commissionPct}
                         onChange={(e) => setCommissionPct(Number(e.target.value))}
-                        className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg tabular-nums"
+                        className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg tabular-nums"
                       />
                     </div>
                     <div>
-                      <label htmlFor="adm-fee" className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="adm-fee" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                         Payment Gateway Fee (%)
                       </label>
                       <input
@@ -723,11 +723,11 @@ export function AdminDashboard({
                         step={0.5}
                         value={paymentFeePct}
                         onChange={(e) => setPaymentFeePct(Number(e.target.value))}
-                        className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg tabular-nums"
+                        className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg tabular-nums"
                       />
                     </div>
                     <div>
-                      <label htmlFor="adm-sup" className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="adm-sup" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                         Customer Support Number
                       </label>
                       <input
@@ -735,11 +735,11 @@ export function AdminDashboard({
                         type="text"
                         value={supportPhone}
                         onChange={(e) => setSupportPhone(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                        className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
                       />
                     </div>
                     <div>
-                      <label htmlFor="adm-emg" className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="adm-emg" className="block text-xs font-semibold text-[#D6CFC0] mb-1">
                         Emergency Services Number
                       </label>
                       <input
@@ -747,38 +747,38 @@ export function AdminDashboard({
                         type="text"
                         value={emergencyPhone}
                         onChange={(e) => setEmergencyPhone(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#090D16] text-white border border-white/15 rounded-lg font-mono"
+                        className="w-full px-3 py-2 text-sm bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg font-mono"
                       />
                     </div>
                   </div>
-                  {configMsg && <p className="text-xs font-semibold text-emerald-300">{configMsg}</p>}
+                  {configMsg && <p className="text-xs font-semibold text-[#8FE3B6]">{configMsg}</p>}
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 text-xs font-bold rounded-xl cursor-pointer"
+                    className="px-5 py-2.5 bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] text-xs font-bold rounded-xl cursor-pointer"
                   >
                     Save Platform Settings
                   </button>
                 </form>
 
-                <div className="lg:col-span-6 bg-[#111827] border border-white/10 rounded-2xl p-6 space-y-4">
+                <div className="lg:col-span-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-display text-base font-bold text-white">Recent Activity</h2>
+                    <h2 className="font-display text-base font-bold text-[#F6F0E4]">Recent Activity</h2>
                     <button
                       type="button"
                       onClick={() => setSection('activity')}
-                      className="text-xs font-semibold text-cyan-300 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#DFBE58] hover:underline cursor-pointer"
                     >
                       View all logs
                     </button>
                   </div>
-                  <div className="divide-y divide-white/10">
+                  <div className="divide-y divide-[#D4AF37]/15">
                     {activityFeed.slice(0, 5).map((item) => (
                       <div key={item.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                         <div className="min-w-0">
-                          <p className="font-semibold text-white truncate">{item.title}</p>
-                          <p className="text-slate-400 truncate">{item.subtitle}</p>
+                          <p className="font-semibold text-[#F6F0E4] truncate">{item.title}</p>
+                          <p className="text-[#B8BFA9] truncate">{item.subtitle}</p>
                         </div>
-                        <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                        <span className="font-mono text-[11px] text-[#B8BFA9] shrink-0">
                           {new Date(item.timestamp).toLocaleDateString()}
                         </span>
                       </div>
@@ -792,13 +792,13 @@ export function AdminDashboard({
           {/* 2. TRAVELLER MANAGEMENT */}
           {section === 'travellers' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-white/10 rounded-2xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-4">
                 <input
                   type="search"
                   value={travellerSearch}
                   onChange={(e) => setTravellerSearch(e.target.value)}
                   placeholder="Search travellers by name, email, or phone..."
-                  className="flex-1 min-w-[220px] px-3 py-2 text-xs bg-[#090D16] text-white border border-white/15 rounded-lg"
+                  className="flex-1 min-w-[220px] px-3 py-2 text-xs bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {(['All', 'Active', 'Suspended', 'Deactivated'] as const).map((st) => (
@@ -808,8 +808,8 @@ export function AdminDashboard({
                       onClick={() => setTravellerStatusFilter(st)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                         travellerStatusFilter === st
-                          ? 'bg-cyan-400 text-slate-950 font-bold'
-                          : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                          : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                       }`}
                     >
                       {st}
@@ -819,20 +819,20 @@ export function AdminDashboard({
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-8 bg-[#111827] border border-white/10 rounded-2xl overflow-x-auto">
+                <div className="lg:col-span-8 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[640px]">
                     <thead>
-                      <tr className="border-b border-white/10 text-xs font-semibold text-slate-400">
+                      <tr className="border-b border-[#D4AF37]/20 text-xs font-semibold text-[#B8BFA9]">
                         <th className="py-3 px-4">Traveller</th>
                         <th className="py-3 px-4">Phone</th>
                         <th className="py-3 px-4">Account Status</th>
                         <th className="py-3 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10 text-xs">
+                    <tbody className="divide-y divide-[#D4AF37]/15 text-xs">
                       {registeredTravellers.length === 0 ? (
                         <tr>
-                          <td colSpan={4} className="py-8 text-center text-slate-400">
+                          <td colSpan={4} className="py-8 text-center text-[#B8BFA9]">
                             No matching traveller records found in Firestore.
                           </td>
                         </tr>
@@ -840,21 +840,21 @@ export function AdminDashboard({
                         registeredTravellers.map((tr) => {
                           const status = tr.accountStatus || 'Active';
                           return (
-                            <tr key={tr.uid} className="hover:bg-white/5">
+                            <tr key={tr.uid} className="hover:bg-[#153528]/60">
                               <td className="py-3 px-4">
-                                <p className="font-semibold text-white">{tr.displayName}</p>
-                                <p className="font-mono text-slate-400">{tr.email}</p>
+                                <p className="font-semibold text-[#F6F0E4]">{tr.displayName}</p>
+                                <p className="font-mono text-[#B8BFA9]">{tr.email}</p>
                               </td>
-                              <td className="py-3 px-4 font-mono text-slate-300">
+                              <td className="py-3 px-4 font-mono text-[#D6CFC0]">
                                 {tr.phone || 'Not provided'}
                               </td>
                               <td className="py-3 px-4 font-semibold">
                                 <span
                                   className={
                                     status === 'Active'
-                                      ? 'text-emerald-300'
+                                      ? 'text-[#8FE3B6]'
                                       : status === 'Suspended'
-                                        ? 'text-amber-300'
+                                        ? 'text-[#DFBE58]'
                                         : 'text-rose-300'
                                   }
                                 >
@@ -865,7 +865,7 @@ export function AdminDashboard({
                                 <button
                                   type="button"
                                   onClick={() => setSelectedTravellerUid(tr.uid)}
-                                  className="px-2.5 py-1 rounded bg-slate-800 border border-white/15 text-white hover:bg-slate-700 cursor-pointer"
+                                  className="px-2.5 py-1 rounded bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] hover:bg-[#153528] cursor-pointer"
                                 >
                                   Profile
                                 </button>
@@ -873,7 +873,7 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => void onUpdateUserAccountStatus(tr.uid, 'Active')}
-                                    className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 cursor-pointer"
+                                    className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-[#8FE3B6] cursor-pointer"
                                   >
                                     Activate
                                   </button>
@@ -882,7 +882,7 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => void onUpdateUserAccountStatus(tr.uid, 'Suspended')}
-                                    className="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 cursor-pointer"
+                                    className="px-2.5 py-1 rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#DFBE58] cursor-pointer"
                                   >
                                     Suspend
                                   </button>
@@ -905,21 +905,21 @@ export function AdminDashboard({
                   </table>
                 </div>
 
-                <div className="lg:col-span-4 bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4">
-                  <h2 className="font-display text-sm font-bold text-white">
+                <div className="lg:col-span-4 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-5 space-y-4">
+                  <h2 className="font-display text-sm font-bold text-[#F6F0E4]">
                     Traveller Profile &amp; Booking History
                   </h2>
                   {!inspectedTraveller ? (
-                    <p className="text-xs text-slate-400">
-                      Select "Profile" on any traveller row to inspect contact details, emergency contact, and booking history.
+                    <p className="text-xs text-[#B8BFA9]">
+                      Select &quot;Profile&quot; on any traveller row to inspect contact details, emergency contact, and booking history.
                     </p>
                   ) : (
                     <div className="space-y-4 text-xs">
-                      <div className="p-3.5 bg-[#090D16] border border-white/10 rounded-xl space-y-1">
-                        <p className="font-bold text-white text-sm">{inspectedTraveller.displayName}</p>
-                        <p className="font-mono text-slate-300">{inspectedTraveller.email}</p>
-                        <p className="text-slate-400">Phone: {inspectedTraveller.phone || '—'}</p>
-                        <p className="text-slate-400">
+                      <div className="p-3.5 bg-[#081711] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                        <p className="font-bold text-[#F6F0E4] text-sm">{inspectedTraveller.displayName}</p>
+                        <p className="font-mono text-[#D6CFC0]">{inspectedTraveller.email}</p>
+                        <p className="text-[#B8BFA9]">Phone: {inspectedTraveller.phone || '—'}</p>
+                        <p className="text-[#B8BFA9]">
                           Emergency Contact: {inspectedTraveller.emergencyContactName || '—'}{' '}
                           {inspectedTraveller.emergencyContactPhone
                             ? `(${inspectedTraveller.emergencyContactPhone})`
@@ -928,23 +928,23 @@ export function AdminDashboard({
                       </div>
 
                       <div className="space-y-2">
-                        <p className="font-semibold text-slate-300">
+                        <p className="font-semibold text-[#D6CFC0]">
                           Booking History ({inspectedTravellerBookings.length})
                         </p>
                         {inspectedTravellerBookings.length === 0 ? (
-                          <p className="text-slate-400">No bookings recorded for this traveller.</p>
+                          <p className="text-[#B8BFA9]">No bookings recorded for this traveller.</p>
                         ) : (
                           inspectedTravellerBookings.map((b) => (
                             <div
                               key={b.id}
-                              className="p-3 bg-[#090D16] border border-white/10 rounded-xl space-y-1"
+                              className="p-3 bg-[#081711] border border-[#D4AF37]/20 rounded-xl space-y-1"
                             >
                               <div className="flex justify-between font-mono">
-                                <span className="text-cyan-300">{b.bookingCode}</span>
-                                <span className="text-amber-300">{b.bookingStatus}</span>
+                                <span className="text-[#DFBE58]">{b.bookingCode}</span>
+                                <span className="text-[#8FE3B6]">{b.bookingStatus}</span>
                               </div>
-                              <p className="font-semibold text-white">{b.tripTitle}</p>
-                              <p className="text-slate-400 tabular-nums">
+                              <p className="font-semibold text-[#F6F0E4]">{b.tripTitle}</p>
+                              <p className="text-[#B8BFA9] tabular-nums">
                                 {b.departureDate} · {b.seatCount} seat(s) · {formatInr(b.grossAmount)}
                               </p>
                             </div>
@@ -961,13 +961,13 @@ export function AdminDashboard({
           {/* 3. OPERATOR MANAGEMENT */}
           {section === 'operators' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-white/10 rounded-2xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-4">
                 <input
                   type="search"
                   value={operatorSearch}
                   onChange={(e) => setOperatorSearch(e.target.value)}
                   placeholder="Search agencies by name, owner, city, or phone..."
-                  className="flex-1 min-w-[220px] px-3 py-2 text-xs bg-[#090D16] text-white border border-white/15 rounded-lg"
+                  className="flex-1 min-w-[220px] px-3 py-2 text-xs bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {(['All', 'Pending', 'Approved', 'DocsRequested', 'Rejected', 'Suspended'] as const).map(
@@ -978,8 +978,8 @@ export function AdminDashboard({
                         onClick={() => setOperatorStatusFilter(st)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                           operatorStatusFilter === st
-                            ? 'bg-cyan-400 text-slate-950 font-bold'
-                            : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                            ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                            : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                         }`}
                       >
                         {st}
@@ -994,27 +994,27 @@ export function AdminDashboard({
                   {filteredAgencies.map((ag) => (
                     <div
                       key={ag.id}
-                      className="p-5 bg-[#111827] border border-white/10 rounded-2xl space-y-3"
+                      className="p-5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl space-y-3"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[#B8BFA9]">
                             {ag.city} · Verification:{' '}
                             <strong
                               className={
                                 ag.verificationStatus === 'Approved'
-                                  ? 'text-emerald-300'
+                                  ? 'text-[#8FE3B6]'
                                   : ag.verificationStatus === 'Suspended' || ag.verificationStatus === 'Rejected'
                                     ? 'text-rose-300'
-                                    : 'text-amber-300'
+                                    : 'text-[#DFBE58]'
                               }
                             >
                               {ag.verificationStatus}
                             </strong>{' '}
                             · {ag.contactVerified ? 'Contact Verified' : 'Unverified Contact'}
                           </p>
-                          <h2 className="font-display text-base font-bold text-white">{ag.businessName}</h2>
-                          <p className="text-xs text-slate-300 font-mono tabular-nums">
+                          <h2 className="font-display text-base font-bold text-[#F6F0E4]">{ag.businessName}</h2>
+                          <p className="text-xs text-[#D6CFC0] font-mono tabular-nums">
                             Owner: {ag.ownerName} · Official: {ag.officialPhone} · Helpline:{' '}
                             {ag.helplineNumber || 'Fallback'}
                           </p>
@@ -1023,7 +1023,7 @@ export function AdminDashboard({
                         <button
                           type="button"
                           onClick={() => void handleInspectAgency(ag.id)}
-                          className="px-3 py-1.5 text-xs font-semibold bg-[#090D16] border border-white/15 text-cyan-300 rounded-lg hover:bg-slate-800 cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold bg-[#081711] border border-[#D4AF37]/25 text-[#DFBE58] rounded-lg hover:bg-[#153528] cursor-pointer"
                         >
                           Inspect Profile &amp; Trips
                         </button>
@@ -1034,7 +1034,7 @@ export function AdminDashboard({
                           <button
                             type="button"
                             onClick={() => void onUpdateAgencyVerification(ag.id, 'Approved', true)}
-                            className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 rounded-lg cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] rounded-lg cursor-pointer"
                           >
                             {ag.verificationStatus === 'Suspended' ? 'Reactivate' : 'Approve'}
                           </button>
@@ -1042,14 +1042,14 @@ export function AdminDashboard({
                         <button
                           type="button"
                           onClick={() => void onUpdateAgencyVerification(ag.id, 'DocsRequested', false)}
-                          className="px-3 py-1.5 text-xs font-semibold bg-slate-800 border border-white/15 text-white rounded-lg hover:bg-slate-700 cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] rounded-lg hover:bg-[#153528] cursor-pointer"
                         >
                           Request Docs
                         </button>
                         <button
                           type="button"
                           onClick={() => void onUpdateAgencyVerification(ag.id, 'Rejected', false)}
-                          className="px-3 py-1.5 text-xs font-semibold border border-amber-500/40 text-amber-300 rounded-lg hover:bg-amber-950/40 cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold border border-[#D4AF37]/40 text-[#DFBE58] rounded-lg hover:bg-[#D4AF37]/10 cursor-pointer"
                         >
                           Reject
                         </button>
@@ -1067,69 +1067,69 @@ export function AdminDashboard({
                   ))}
                 </div>
 
-                <div className="lg:col-span-5 bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4 h-fit">
-                  <h2 className="font-display text-sm font-bold text-white">
+                <div className="lg:col-span-5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-5 space-y-4 h-fit">
+                  <h2 className="font-display text-sm font-bold text-[#F6F0E4]">
                     Operator Profile, Compliance &amp; Trip History
                   </h2>
                   {!inspectedAgency ? (
-                    <p className="text-xs text-slate-400">
-                      Click "Inspect Profile &amp; Trips" on an agency to view private compliance documents, operator account info, and trip history.
+                    <p className="text-xs text-[#B8BFA9]">
+                      Click &quot;Inspect Profile &amp; Trips&quot; on an agency to view private compliance documents, operator account info, and trip history.
                     </p>
                   ) : (
                     <div className="space-y-4 text-xs">
-                      <div className="p-3.5 bg-[#090D16] border border-white/10 rounded-xl space-y-1">
-                        <p className="font-bold text-white text-sm">{inspectedAgency.businessName}</p>
-                        <p className="text-slate-300">
+                      <div className="p-3.5 bg-[#081711] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                        <p className="font-bold text-[#F6F0E4] text-sm">{inspectedAgency.businessName}</p>
+                        <p className="text-[#D6CFC0]">
                           Representative: {inspectedAgency.ownerName}
                           {inspectedAgencyOwner ? ` (${inspectedAgencyOwner.email})` : ''}
                         </p>
-                        <p className="font-mono text-slate-400">
+                        <p className="font-mono text-[#B8BFA9]">
                           WhatsApp: {inspectedAgency.whatsappNumber} · Emergency: {inspectedAgency.emergencyPhone}
                         </p>
-                        <p className="text-slate-400">Hours: {inspectedAgency.operatingHours}</p>
+                        <p className="text-[#B8BFA9]">Hours: {inspectedAgency.operatingHours}</p>
                       </div>
 
                       {inspectedAgencyRev && (
                         <div className="grid grid-cols-2 gap-2">
-                          <div className="p-3 bg-[#090D16] border border-white/10 rounded-xl">
-                            <p className="text-slate-400">Agency Bookings</p>
-                            <p className="font-mono font-bold text-white text-sm tabular-nums">
+                          <div className="p-3 bg-[#081711] border border-[#D4AF37]/20 rounded-xl">
+                            <p className="text-[#B8BFA9]">Agency Bookings</p>
+                            <p className="font-mono font-bold text-[#F6F0E4] text-sm tabular-nums">
                               {inspectedAgencyRev.totalBookings}
                             </p>
                           </div>
-                          <div className="p-3 bg-[#090D16] border border-white/10 rounded-xl">
-                            <p className="text-slate-400">Gross Volume</p>
-                            <p className="font-mono font-bold text-emerald-300 text-sm tabular-nums">
+                          <div className="p-3 bg-[#081711] border border-[#D4AF37]/20 rounded-xl">
+                            <p className="text-[#B8BFA9]">Gross Volume</p>
+                            <p className="font-mono font-bold text-[#8FE3B6] text-sm tabular-nums">
                               {formatInr(inspectedAgencyRev.grossBookingValue)}
                             </p>
                           </div>
                         </div>
                       )}
 
-                      <div className="p-3.5 bg-[#090D16] border border-white/10 rounded-xl space-y-1">
-                        <p className="font-semibold text-cyan-300">Compliance Filing</p>
+                      <div className="p-3.5 bg-[#081711] border border-[#D4AF37]/20 rounded-xl space-y-1">
+                        <p className="font-semibold text-[#DFBE58]">Compliance Filing</p>
                         {complianceLoading ? (
-                          <p className="text-slate-400">Loading private compliance record...</p>
+                          <p className="text-[#B8BFA9]">Loading private compliance record...</p>
                         ) : complianceDetails ? (
                           <>
-                            <p className="text-slate-300">Email: {complianceDetails.businessEmail}</p>
-                            <p className="text-slate-300">Reg No: {complianceDetails.registrationNumber}</p>
-                            <p className="text-slate-400">Address: {complianceDetails.businessAddress}</p>
-                            <p className="text-slate-400">Docs: {complianceDetails.documentSummary}</p>
+                            <p className="text-[#D6CFC0]">Email: {complianceDetails.businessEmail}</p>
+                            <p className="text-[#D6CFC0]">Reg No: {complianceDetails.registrationNumber}</p>
+                            <p className="text-[#B8BFA9]">Address: {complianceDetails.businessAddress}</p>
+                            <p className="text-[#B8BFA9]">Docs: {complianceDetails.documentSummary}</p>
                           </>
                         ) : (
-                          <p className="text-slate-400">No private compliance record stored yet.</p>
+                          <p className="text-[#B8BFA9]">No private compliance record stored yet.</p>
                         )}
                       </div>
 
                       <div className="space-y-2">
-                        <p className="font-semibold text-slate-300">
+                        <p className="font-semibold text-[#D6CFC0]">
                           Operator Trips ({inspectedAgencyTrips.length})
                         </p>
                         {inspectedAgencyTrips.map((t) => (
-                          <div key={t.id} className="p-3 bg-[#090D16] border border-white/10 rounded-xl space-y-0.5">
-                            <p className="font-semibold text-white">{t.title}</p>
-                            <p className="font-mono text-slate-400 tabular-nums">
+                          <div key={t.id} className="p-3 bg-[#081711] border border-[#D4AF37]/20 rounded-xl space-y-0.5">
+                            <p className="font-semibold text-[#F6F0E4]">{t.title}</p>
+                            <p className="font-mono text-[#B8BFA9] tabular-nums">
                               {t.departureDate} · {formatInr(t.pricePerPerson)} · {t.tripStatus} ({t.approvalStatus})
                             </p>
                           </div>
@@ -1145,15 +1145,15 @@ export function AdminDashboard({
           {/* 4. BUS AND TRIP MANAGEMENT */}
           {section === 'trips' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-white/10 rounded-2xl p-4">
-                <div className="flex gap-1.5 bg-[#090D16] p-1 rounded-xl border border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-4">
+                <div className="flex gap-1.5 bg-[#081711] p-1 rounded-xl border border-[#D4AF37]/20">
                   <button
                     type="button"
                     onClick={() => setTripSubView('trips')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       tripSubView === 'trips'
-                        ? 'bg-cyan-400 text-slate-950 font-bold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                        : 'text-[#D6CFC0] hover:text-[#F6F0E4]'
                     }`}
                   >
                     Trips ({filteredTrips.length})
@@ -1163,8 +1163,8 @@ export function AdminDashboard({
                     onClick={() => setTripSubView('buses')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       tripSubView === 'buses'
-                        ? 'bg-cyan-400 text-slate-950 font-bold'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                        : 'text-[#D6CFC0] hover:text-[#F6F0E4]'
                     }`}
                   >
                     Registered Buses ({filteredBuses.length})
@@ -1176,7 +1176,7 @@ export function AdminDashboard({
                   value={tripSearch}
                   onChange={(e) => setTripSearch(e.target.value)}
                   placeholder="Search trip, destination, agency, or bus..."
-                  className="flex-1 min-w-[200px] px-3 py-2 text-xs bg-[#090D16] text-white border border-white/15 rounded-lg"
+                  className="flex-1 min-w-[200px] px-3 py-2 text-xs bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
                 />
 
                 <div className="flex flex-wrap gap-1.5">
@@ -1187,8 +1187,8 @@ export function AdminDashboard({
                       onClick={() => setTripOpFilter(st)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                         tripOpFilter === st
-                          ? 'bg-cyan-400 text-slate-950 font-bold'
-                          : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                          : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                       }`}
                     >
                       {st}
@@ -1198,10 +1198,10 @@ export function AdminDashboard({
               </div>
 
               {tripSubView === 'buses' ? (
-                <div className="bg-[#111827] border border-white/10 rounded-2xl overflow-x-auto">
+                <div className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[760px]">
                     <thead>
-                      <tr className="border-b border-white/10 text-xs font-semibold text-slate-400">
+                      <tr className="border-b border-[#D4AF37]/20 text-xs font-semibold text-[#B8BFA9]">
                         <th className="py-3 px-4">Coach / Bus Details</th>
                         <th className="py-3 px-4">Operator</th>
                         <th className="py-3 px-4">Route</th>
@@ -1210,29 +1210,29 @@ export function AdminDashboard({
                         <th className="py-3 px-4">Trip Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10 text-xs">
+                    <tbody className="divide-y divide-[#D4AF37]/15 text-xs">
                       {filteredBuses.map((b) => (
-                        <tr key={b.key} className="hover:bg-white/5">
-                          <td className="py-3 px-4 font-semibold text-white">{b.busInfo}</td>
-                          <td className="py-3 px-4 text-slate-300">{b.agencyName}</td>
-                          <td className="py-3 px-4 text-cyan-300">{b.route}</td>
-                          <td className="py-3 px-4 font-mono text-slate-300 tabular-nums">
+                        <tr key={b.key} className="hover:bg-[#153528]/60">
+                          <td className="py-3 px-4 font-semibold text-[#F6F0E4]">{b.busInfo}</td>
+                          <td className="py-3 px-4 text-[#D6CFC0]">{b.agencyName}</td>
+                          <td className="py-3 px-4 text-[#DFBE58]">{b.route}</td>
+                          <td className="py-3 px-4 font-mono text-[#D6CFC0] tabular-nums">
                             {b.departureDate} · {b.departureTime} → {b.returnTime}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono tabular-nums text-white">
+                          <td className="py-3 px-4 text-right font-mono tabular-nums text-[#F6F0E4]">
                             {b.availableSeats} / {b.totalSeats}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-amber-300">{b.tripStatus}</td>
+                          <td className="py-3 px-4 font-semibold text-[#8FE3B6]">{b.tripStatus}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <div className="bg-[#111827] border border-white/10 rounded-2xl overflow-x-auto">
+                <div className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl overflow-x-auto">
                   <table className="w-full text-left border-collapse min-w-[920px]">
                     <thead>
-                      <tr className="border-b border-white/10 text-xs font-semibold text-slate-400">
+                      <tr className="border-b border-[#D4AF37]/20 text-xs font-semibold text-[#B8BFA9]">
                         <th className="py-3 px-4">Trip &amp; Operator</th>
                         <th className="py-3 px-4">Source → Destination</th>
                         <th className="py-3 px-4">Timings</th>
@@ -1242,30 +1242,30 @@ export function AdminDashboard({
                         <th className="py-3 px-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10 text-xs">
+                    <tbody className="divide-y divide-[#D4AF37]/15 text-xs">
                       {filteredTrips.map((t) => (
-                        <tr key={t.id} className="hover:bg-white/5">
+                        <tr key={t.id} className="hover:bg-[#153528]/60">
                           <td className="py-3 px-4">
-                            <p className="font-semibold text-white">{t.title}</p>
-                            <p className="text-slate-400">{t.agencyName}</p>
+                            <p className="font-semibold text-[#F6F0E4]">{t.title}</p>
+                            <p className="text-[#B8BFA9]">{t.agencyName}</p>
                           </td>
-                          <td className="py-3 px-4 text-slate-200">
+                          <td className="py-3 px-4 text-[#D6CFC0]">
                             {t.departureCity} ({t.departureLocation}) → {t.destinationName}
                           </td>
-                          <td className="py-3 px-4 font-mono text-slate-300 tabular-nums">
+                          <td className="py-3 px-4 font-mono text-[#D6CFC0] tabular-nums">
                             <div>Dep: {t.departureDate} {t.departureTime}</div>
                             <div>Arr: {t.returnDate} {t.returnTime}</div>
                           </td>
-                          <td className="py-3 px-4 text-right font-mono font-bold text-emerald-300 tabular-nums">
+                          <td className="py-3 px-4 text-right font-mono font-bold text-[#8FE3B6] tabular-nums">
                             {formatInr(t.pricePerPerson)}
                           </td>
-                          <td className="py-3 px-4 font-semibold text-cyan-300">{t.approvalStatus}</td>
-                          <td className="py-3 px-4 font-semibold text-amber-300">{t.tripStatus}</td>
+                          <td className="py-3 px-4 font-semibold text-[#DFBE58]">{t.approvalStatus}</td>
+                          <td className="py-3 px-4 font-semibold text-[#DFBE58]">{t.tripStatus}</td>
                           <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => void onUpdateTripApproval(t.id, 'Approved')}
-                              className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 cursor-pointer"
+                              className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-[#8FE3B6] cursor-pointer"
                             >
                               Approve
                             </button>
@@ -1285,7 +1285,7 @@ export function AdminDashboard({
                                   e.target.value as TripOperationalStatus,
                                 )
                               }
-                              className="px-2 py-1 rounded bg-[#090D16] border border-white/15 text-slate-200 text-xs"
+                              className="px-2 py-1 rounded bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] text-xs"
                             >
                               <option value="Upcoming">Upcoming</option>
                               <option value="Started">Started</option>
@@ -1305,13 +1305,13 @@ export function AdminDashboard({
           {/* 5. BOOKING MANAGEMENT */}
           {section === 'bookings' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-white/10 rounded-2xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-4">
                 <input
                   type="search"
                   value={bookingSearch}
                   onChange={(e) => setBookingSearch(e.target.value)}
                   placeholder="Search by booking ID, traveller name, email, or phone..."
-                  className="flex-1 min-w-[240px] px-3 py-2 text-xs bg-[#090D16] text-white border border-white/15 rounded-lg"
+                  className="flex-1 min-w-[240px] px-3 py-2 text-xs bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {(['All', 'Confirmed', 'RefundRequested', 'Refunded', 'Cancelled'] as const).map((st) => (
@@ -1321,8 +1321,8 @@ export function AdminDashboard({
                       onClick={() => setBookingStatusFilter(st)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                         bookingStatusFilter === st
-                          ? 'bg-cyan-400 text-slate-950 font-bold'
-                          : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                          : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                       }`}
                     >
                       {st}
@@ -1331,10 +1331,10 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="bg-[#111827] border border-white/10 rounded-2xl overflow-x-auto">
+              <div className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[920px]">
                   <thead>
-                    <tr className="border-b border-white/10 text-xs font-semibold text-slate-400">
+                    <tr className="border-b border-[#D4AF37]/20 text-xs font-semibold text-[#B8BFA9]">
                       <th className="py-3 px-4">Booking ID</th>
                       <th className="py-3 px-4">Traveller Details</th>
                       <th className="py-3 px-4">Trip &amp; Seats</th>
@@ -1343,37 +1343,37 @@ export function AdminDashboard({
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10 text-xs">
+                  <tbody className="divide-y divide-[#D4AF37]/15 text-xs">
                     {filteredBookings.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-8 text-center text-slate-400">
+                        <td colSpan={6} className="py-8 text-center text-[#B8BFA9]">
                           No matching bookings found.
                         </td>
                       </tr>
                     ) : (
                       filteredBookings.map((b) => (
-                        <tr key={b.id} className="hover:bg-white/5">
-                          <td className="py-3 px-4 font-mono text-cyan-300">{b.bookingCode}</td>
+                        <tr key={b.id} className="hover:bg-[#153528]/60">
+                          <td className="py-3 px-4 font-mono text-[#DFBE58]">{b.bookingCode}</td>
                           <td className="py-3 px-4">
-                            <p className="font-semibold text-white">{b.travellerName}</p>
-                            <p className="font-mono text-slate-400">
+                            <p className="font-semibold text-[#F6F0E4]">{b.travellerName}</p>
+                            <p className="font-mono text-[#B8BFA9]">
                               {b.travellerEmail} · {b.travellerPhone}
                             </p>
                           </td>
                           <td className="py-3 px-4">
-                            <p className="text-white font-medium">{b.tripTitle}</p>
-                            <p className="text-slate-400 tabular-nums">
+                            <p className="text-[#F6F0E4] font-medium">{b.tripTitle}</p>
+                            <p className="text-[#B8BFA9] tabular-nums">
                               {b.departureDate} · {b.seatCount} seat(s) · Pickup: {b.pickupPoint}
                             </p>
                           </td>
                           <td className="py-3 px-4 font-mono tabular-nums">
-                            <p className="text-emerald-300 font-bold">
+                            <p className="text-[#8FE3B6] font-bold">
                               {formatInr(b.grossAmount)} ({b.paymentStatus})
                             </p>
-                            <p className="text-slate-400">Ref: {b.paymentRef}</p>
+                            <p className="text-[#B8BFA9]">Ref: {b.paymentRef}</p>
                           </td>
                           <td className="py-3 px-4">
-                            <p className="font-semibold text-amber-300">{b.bookingStatus}</p>
+                            <p className="font-semibold text-[#DFBE58]">{b.bookingStatus}</p>
                             {b.cancellationReason && (
                               <p className="text-rose-300 mt-0.5">{b.cancellationReason}</p>
                             )}
@@ -1385,7 +1385,7 @@ export function AdminDashboard({
                                 onClick={() =>
                                   void onUpdateBookingStatus(b.id, 'Refunded', 'Processed', 'Refunded')
                                 }
-                                className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 cursor-pointer"
+                                className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-[#8FE3B6] cursor-pointer"
                               >
                                 Mark Refunded
                               </button>
@@ -1414,7 +1414,7 @@ export function AdminDashboard({
           {/* 6. ACTIVITY MONITORING */}
           {section === 'activity' && (
             <div className="space-y-6">
-              <div className="flex flex-wrap gap-1.5 bg-[#111827] border border-white/10 rounded-2xl p-3">
+              <div className="flex flex-wrap gap-1.5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-3">
                 {(
                   [
                     { id: 'all', label: 'All Activity' },
@@ -1431,8 +1431,8 @@ export function AdminDashboard({
                     onClick={() => setActivityFilter(f.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                       activityFilter === f.id
-                        ? 'bg-cyan-400 text-slate-950 font-bold'
-                        : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                        ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                        : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                     }`}
                   >
                     {f.label}
@@ -1441,46 +1441,46 @@ export function AdminDashboard({
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-3">
-                  <h2 className="font-display text-base font-bold text-white">
+                <div className="lg:col-span-7 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-5 space-y-3">
+                  <h2 className="font-display text-base font-bold text-[#F6F0E4]">
                     Platform Activity Stream ({filteredActivity.length})
                   </h2>
-                  <div className="divide-y divide-white/10">
+                  <div className="divide-y divide-[#D4AF37]/15">
                     {filteredActivity.map((item) => (
                       <div key={item.id} className="py-3 text-xs space-y-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-white">{item.title}</span>
-                          <span className="font-mono text-slate-400 shrink-0">
+                          <span className="font-semibold text-[#F6F0E4]">{item.title}</span>
+                          <span className="font-mono text-[#B8BFA9] shrink-0">
                             {new Date(item.timestamp).toLocaleString()}
                           </span>
                         </div>
-                        <p className="text-slate-300">{item.subtitle}</p>
-                        <p className="font-mono text-slate-500">Actor: {item.actor}</p>
+                        <p className="text-[#D6CFC0]">{item.subtitle}</p>
+                        <p className="font-mono text-[#B8BFA9]">Actor: {item.actor}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-3 h-fit">
-                  <h2 className="font-display text-base font-bold text-white">
+                <div className="lg:col-span-5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-5 space-y-3 h-fit">
+                  <h2 className="font-display text-base font-bold text-[#F6F0E4]">
                     Administrator Activity Logs ({adminLogs.length})
                   </h2>
                   {adminLogs.length === 0 ? (
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#B8BFA9]">
                       No admin moderation or account actions logged yet in this session.
                     </p>
                   ) : (
-                    <div className="divide-y divide-white/10">
+                    <div className="divide-y divide-[#D4AF37]/15">
                       {adminLogs.map((log) => (
                         <div key={log.id} className="py-3 text-xs space-y-1">
                           <div className="flex justify-between gap-2">
-                            <span className="font-semibold text-cyan-300">{log.action}</span>
-                            <span className="font-mono text-slate-500">
+                            <span className="font-semibold text-[#DFBE58]">{log.action}</span>
+                            <span className="font-mono text-[#B8BFA9]">
                               {new Date(log.createdAt).toLocaleString()}
                             </span>
                           </div>
-                          <p className="text-slate-300">{log.details}</p>
-                          <p className="font-mono text-slate-400">
+                          <p className="text-[#D6CFC0]">{log.details}</p>
+                          <p className="font-mono text-[#B8BFA9]">
                             {log.adminEmail} · Target: {log.targetType}/{log.targetId}
                           </p>
                         </div>
@@ -1495,7 +1495,7 @@ export function AdminDashboard({
           {/* 7. SUPPORT & COMPLAINTS */}
           {section === 'support' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-white/10 rounded-2xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-4">
                 <div className="flex flex-wrap gap-1.5">
                   {(['all', 'traveller', 'operator'] as const).map((r) => (
                     <button
@@ -1504,8 +1504,8 @@ export function AdminDashboard({
                       onClick={() => setSupportRoleFilter(r)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
                         supportRoleFilter === r
-                          ? 'bg-cyan-400 text-slate-950 font-bold'
-                          : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                          : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                       }`}
                     >
                       {r === 'all' ? 'All Reporters' : `${r} Complaints`}
@@ -1521,8 +1521,8 @@ export function AdminDashboard({
                       onClick={() => setSupportStatusFilter(st)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                         supportStatusFilter === st
-                          ? 'bg-amber-400 text-slate-950 font-bold'
-                          : 'bg-[#090D16] text-slate-300 border border-white/10 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#0A1D15] font-bold'
+                          : 'bg-[#081711] text-[#D6CFC0] border border-[#D4AF37]/20 hover:text-[#F6F0E4]'
                       }`}
                     >
                       {st}
@@ -1533,7 +1533,7 @@ export function AdminDashboard({
 
               <div className="space-y-3">
                 {filteredTickets.length === 0 ? (
-                  <div className="p-6 bg-[#111827] border border-white/10 rounded-2xl text-sm text-slate-400">
+                  <div className="p-6 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl text-sm text-[#B8BFA9]">
                     No support tickets or complaints match the active filters.
                   </div>
                 ) : (
@@ -1544,27 +1544,27 @@ export function AdminDashboard({
                     return (
                       <div
                         key={t.id}
-                        className="p-5 bg-[#111827] border border-white/10 rounded-2xl space-y-3"
+                        className="p-5 bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl space-y-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-xs font-mono text-cyan-300">
+                          <p className="text-xs font-mono text-[#DFBE58]">
                             {t.ticketCode} · {roleLabel}
                             {t.agencyName ? ` (${t.agencyName})` : ''} · {t.category} · {t.travellerEmail}
                           </p>
                           <span
                             className={`text-xs font-bold ${
                               t.status === 'Resolved'
-                                ? 'text-emerald-300'
+                                ? 'text-[#8FE3B6]'
                                 : t.status === 'InProgress'
-                                  ? 'text-amber-300'
+                                  ? 'text-[#DFBE58]'
                                   : 'text-rose-300'
                             }`}
                           >
                             {t.status}
                           </span>
                         </div>
-                        <h3 className="font-display text-base font-bold text-white">{t.subject}</h3>
-                        <p className="text-xs text-slate-300 leading-relaxed">{t.description}</p>
+                        <h3 className="font-display text-base font-bold text-[#F6F0E4]">{t.subject}</h3>
+                        <p className="text-xs text-[#D6CFC0] leading-relaxed">{t.description}</p>
 
                         <div className="flex flex-col sm:flex-row gap-2 pt-1">
                           <input
@@ -1575,14 +1575,14 @@ export function AdminDashboard({
                               setResolutionDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))
                             }
                             placeholder="Enter resolution or investigation note..."
-                            className="flex-1 px-3 py-1.5 text-xs bg-[#090D16] text-white border border-white/15 rounded-lg"
+                            className="flex-1 px-3 py-1.5 text-xs bg-[#081711] text-[#F6F0E4] border border-[#D4AF37]/25 rounded-lg"
                           />
                           <div className="flex gap-2">
                             <button
                               type="button"
                               disabled={t.status === 'InProgress'}
                               onClick={() => void onUpdateSupportTicket(t.id, 'InProgress', draftNote)}
-                              className="px-3 py-1.5 text-xs font-semibold bg-slate-800 border border-white/15 text-amber-300 rounded-lg disabled:opacity-40 cursor-pointer"
+                              className="px-3 py-1.5 text-xs font-semibold bg-[#081711] border border-[#D4AF37]/25 text-[#DFBE58] rounded-lg disabled:opacity-40 cursor-pointer"
                             >
                               In Progress
                             </button>
@@ -1590,7 +1590,7 @@ export function AdminDashboard({
                               type="button"
                               disabled={t.status === 'Resolved'}
                               onClick={() => void onUpdateSupportTicket(t.id, 'Resolved', draftNote)}
-                              className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 rounded-lg disabled:opacity-40 cursor-pointer"
+                              className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] rounded-lg disabled:opacity-40 cursor-pointer"
                             >
                               Mark Resolved
                             </button>
@@ -1608,33 +1608,33 @@ export function AdminDashboard({
           {section === 'emergency' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 space-y-4">
-                <h2 className="font-display text-base font-bold text-white">
+                <h2 className="font-display text-base font-bold text-[#F6F0E4]">
                   Active &amp; Historical SOS Requests ({sosRequests.length})
                 </h2>
                 {sosRequests.length === 0 ? (
-                  <p className="text-sm text-slate-400 bg-[#111827] border border-white/10 rounded-2xl p-6">
+                  <p className="text-sm text-[#B8BFA9] bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl p-6">
                     No SOS requests recorded. SOS requests appear immediately when a traveller activates SOS during a Started trip.
                   </p>
                 ) : (
                   sosRequests.map((sos) => (
                     <div
                       key={sos.id}
-                      className="p-5 bg-[#111827] border border-rose-500/40 rounded-2xl space-y-3"
+                      className="p-5 bg-[#10291F] border border-rose-500/40 rounded-2xl space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xs font-bold text-rose-300">{sos.sosCode}</span>
-                        <span className="text-xs font-semibold text-amber-300">Status: {sos.status}</span>
+                        <span className="text-xs font-semibold text-[#DFBE58]">Status: {sos.status}</span>
                       </div>
-                      <p className="font-display text-base font-bold text-white">
+                      <p className="font-display text-base font-bold text-[#F6F0E4]">
                         {sos.tripTitle} ({sos.travellerName})
                       </p>
-                      <p className="text-xs text-slate-300 tabular-nums">
+                      <p className="text-xs text-[#D6CFC0] tabular-nums">
                         Phone: {sos.travellerPhone} · GPS: {sos.gpsStatus}
                         {sos.latitude !== undefined && sos.longitude !== undefined
                           ? ` (${sos.latitude}, ${sos.longitude})`
                           : ''}
                       </p>
-                      <p className="text-xs text-slate-400">Actions: {sos.actionsTaken.join(' · ')}</p>
+                      <p className="text-xs text-[#B8BFA9]">Actions: {sos.actionsTaken.join(' · ')}</p>
                       <div className="flex flex-wrap gap-2 pt-1">
                         <button
                           type="button"
@@ -1646,7 +1646,7 @@ export function AdminDashboard({
                               'Emergency team contacted traveller & operator',
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-semibold bg-slate-800 border border-white/15 text-white rounded-lg disabled:opacity-35 cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold bg-[#081711] border border-[#D4AF37]/25 text-[#F6F0E4] rounded-lg disabled:opacity-35 cursor-pointer"
                         >
                           Acknowledge
                         </button>
@@ -1660,7 +1660,7 @@ export function AdminDashboard({
                               'Traveller confirmed safe; incident closed',
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-teal-500 to-emerald-400 text-slate-950 rounded-lg disabled:opacity-35 cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-[#D4AF37] via-[#DFBE58] to-[#C69B2E] text-[#0A1D15] rounded-lg disabled:opacity-35 cursor-pointer"
                         >
                           Mark Resolved
                         </button>
@@ -1671,16 +1671,16 @@ export function AdminDashboard({
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <h2 className="font-display text-base font-bold text-white">Emergency Action Audit Log</h2>
-                <div className="bg-[#111827] border border-white/10 rounded-2xl divide-y divide-white/10">
+                <h2 className="font-display text-base font-bold text-[#F6F0E4]">Emergency Action Audit Log</h2>
+                <div className="bg-[#10291F] border border-[#D4AF37]/20 rounded-2xl divide-y divide-[#D4AF37]/15">
                   {auditLogs.length === 0 ? (
-                    <p className="p-5 text-xs text-slate-400">No emergency actions logged yet.</p>
+                    <p className="p-5 text-xs text-[#B8BFA9]">No emergency actions logged yet.</p>
                   ) : (
                     auditLogs.map((log) => (
                       <div key={log.id} className="p-4 text-xs space-y-1">
-                        <p className="font-semibold text-white">{log.action}</p>
-                        <p className="text-slate-300">{log.note}</p>
-                        <p className="text-slate-400 font-mono">
+                        <p className="font-semibold text-[#F6F0E4]">{log.action}</p>
+                        <p className="text-[#D6CFC0]">{log.note}</p>
+                        <p className="text-[#B8BFA9] font-mono">
                           {log.actorEmail} · {new Date(log.createdAt).toLocaleString()}
                         </p>
                       </div>
