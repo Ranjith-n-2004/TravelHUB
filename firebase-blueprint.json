@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and private profile data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["traveller", "operator", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["Active", "Suspended", "Deactivated"] },
+        "agencyId": { "type": "string", "maxLength": 128 },
+        "emergencyContactName": { "type": "string", "maxLength": 120 },
+        "emergencyContactPhone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authoritative admin role marker keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Public agency storefront, operational contacts, and verification status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "officialPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "helplineNumber": { "type": "string", "maxLength": 30 },
+        "emergencyPhone": { "type": "string", "maxLength": 30 },
+        "operatingHours": { "type": "string", "maxLength": 100 },
+        "contactAvailability": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "verificationStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Suspended", "DocsRequested"] },
+        "contactVerified": { "type": "boolean" },
+        "isDemoData": { "type": "boolean" },
+        "subscriptionTier": { "type": "string", "enum": ["Standard", "Premium"] },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "businessName", "ownerName", "officialPhone", "verificationStatus", "contactVerified", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "AgencyPrivateCompliance": {
+      "title": "AgencyPrivateCompliance",
+      "description": "Private verification documents and business address restricted to agency owner and admins.",
+      "type": "object",
+      "properties": {
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "businessAddress": { "type": "string", "maxLength": 400 },
+        "registrationNumber": { "type": "string", "maxLength": 100 },
+        "documentSummary": { "type": "string", "maxLength": 500 },
+        "adminReviewNote": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agencyId", "ownerUid", "businessEmail", "businessAddress", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Published travel package with schedule, pricing, seats, and backend-controlled trip status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "destinationId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destinationName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["Trekking", "Camping", "Adventure", "Sightseeing", "Group Tours", "Weekend Trips"] },
+        "durationType": { "type": "string", "enum": ["One-day", "Weekend", "Multi-day"] },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "pricePerPerson": { "type": "number" },
+        "departureCity": { "type": "string", "maxLength": 80 },
+        "departureLocation": { "type": "string", "maxLength": 140 },
+        "departureDate": { "type": "string", "maxLength": 32 },
+        "returnDate": { "type": "string", "maxLength": 32 },
+        "departureTime": { "type": "string", "maxLength": 32 },
+        "returnTime": { "type": "string", "maxLength": 32 },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "transportDetails": { "type": "string", "maxLength": 300 },
+        "busInfo": { "type": "string", "maxLength": 200 },
+        "accommodationDetails": { "type": "string", "maxLength": 300 },
+        "foodInfo": { "type": "string", "maxLength": 300 },
+        "cancellationPolicy": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "pickupPoints": { "type": "array" },
+        "itinerary": { "type": "array" },
+        "activities": { "type": "array" },
+        "inclusions": { "type": "array" },
+        "exclusions": { "type": "array" },
+        "isFeatured": { "type": "boolean" },
+        "isDemoData": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Removed"] },
+        "tripStatus": { "type": "string", "enum": ["Upcoming", "Started", "Completed", "Cancelled"] },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "bookingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "ownerUid", "agencyName", "title", "destinationId", "destinationName", "category", "durationType", "pricePerPerson", "departureDate", "totalSeats", "availableSeats", "approvalStatus", "tripStatus", "isDemoData", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Traveller booking record with PII isolated to traveller, operator, and admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "travellerPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "travellerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "tripTitle": { "type": "string", "maxLength": 140 },
+        "destinationName": { "type": "string", "maxLength": 80 },
+        "departureDate": { "type": "string", "maxLength": 32 },
+        "pickupPoint": { "type": "string", "maxLength": 140 },
+        "seatCount": { "type": "integer" },
+        "travellerNames": { "type": "array" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "grossAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "platformCommission": { "type": "number" },
+        "paymentFee": { "type": "number" },
+        "netAgencyRevenue": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["Paid", "Pending", "Refunded"] },
+        "paymentRef": { "type": "string", "maxLength": 80 },
+        "bookingStatus": { "type": "string", "enum": ["Confirmed", "Cancelled", "RefundRequested", "Refunded"] },
+        "refundStatus": { "type": "string", "enum": ["None", "Requested", "Processed"] },
+        "cancellationReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookingCode", "tripId", "agencyId", "agencyOwnerUid", "travellerUid", "travellerName", "travellerPhone", "travellerEmail", "seatCount", "grossAmount", "paymentStatus", "bookingStatus", "refundStatus", "createdAt", "updatedAt"]
+    },
+    "SOSRequest": {
+      "title": "SOSRequest",
+      "description": "Emergency SOS event recorded only after trip officially starts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sosCode": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyOwnerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "maxLength": 120 },
+        "travellerPhone": { "type": "string", "maxLength": 30 },
+        "tripTitle": { "type": "string", "maxLength": 140 },
+        "destinationName": { "type": "string", "maxLength": 80 },
+        "gpsStatus": { "type": "string", "enum": ["Captured", "Denied", "Unavailable"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "actionsTaken": { "type": "array" },
+        "status": { "type": "string", "enum": ["Active", "Acknowledged", "Resolved"] },
+        "agencyNotified": { "type": "boolean" },
+        "supportNotified": { "type": "boolean" },
+        "notificationStatusNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sosCode", "bookingId", "tripId", "agencyId", "agencyOwnerUid", "travellerUid", "gpsStatus", "status", "agencyNotified", "supportNotified", "createdAt", "updatedAt"]
+    },
+    "EmergencyActionLog": {
+      "title": "EmergencyActionLog",
+      "description": "Immutable audit trail of emergency actions taken by support and admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sosId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sosId", "actorUid", "action", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Traveller customer support tickets for booking, refund, or agency issues.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketCode": { "type": "string", "maxLength": 40 },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "reporterRole": { "type": "string", "enum": ["traveller", "operator"] },
+        "agencyName": { "type": "string", "maxLength": 120 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["Booking", "Payment", "Agency Complaint", "Cancellation", "Refund", "Emergency Coordination"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Open", "InProgress", "Resolved"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ticketCode", "travellerUid", "travellerEmail", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable administrator activity audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["traveller", "operator", "trip", "booking", "complaint", "config", "sos"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Traveller review for a trip and agency.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "isDemoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tripId", "agencyId", "travellerUid", "travellerName", "rating", "comment", "isDemoData", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved trip in a traveller's private wishlist.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "travellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "travellerUid", "tripId", "createdAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Authoritative platform support, emergency services, and commission settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travelhubSupportNumber": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "emergencyServicesNumber": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "commissionPercent": { "type": "number" },
+        "paymentFeePercent": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "travelhubSupportNumber", "emergencyServicesNumber", "commissionPercent", "paymentFeePercent", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user accounts and private contact info."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Platform administrators allowed to manage agencies, commissions, and emergency responses."
+    },
+    "/agencies/{agencyId}": {
+      "schema": { "$ref": "#/entities/Agency" },
+      "description": "Public agency listings and operational helplines."
+    },
+    "/agencies/{agencyId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/AgencyPrivateCompliance" },
+      "description": "Private agency verification documents and admin review notes."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Travel packages departing Bengaluru with seats and trip status."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Traveller bookings with transaction-controlled seat counts and payment breakdown."
+    },
+    "/sos_requests/{sosId}": {
+      "schema": { "$ref": "#/entities/SOSRequest" },
+      "description": "Emergency SOS alerts linked to active started trips."
+    },
+    "/emergency_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/EmergencyActionLog" },
+      "description": "Audit logs of actions taken on SOS requests."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets raised by travellers."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Trip and agency reviews."
+    },
+    "/wishlists/{wishlistId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Saved wishlist items per traveller."
+    },
+    "/platform_config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Global TravelHub customer support, 112 emergency number, and commission configuration."
+    },
+    "/admin_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Immutable administrator activity logs for audit monitoring."
+    }
+  }
+}

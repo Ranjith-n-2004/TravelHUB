@@ -1,0 +1,629 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrapAdminEmail() {
+      return isEmailVerified() && request.auth.token.email == 'ranjithgowda7114@gmail.com';
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        request.auth.token.email == 'ranjithgowda7114@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidBoundedStringList(list, maxLen) {
+      return list is list && list.size() <= maxLen && (list.size() == 0 || list[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'role', 'accountStatus', 'agencyId', 'emergencyContactName', 'emergencyContactPhone', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 30))
+        && data.role in ['traveller', 'operator', 'admin']
+        && (!('accountStatus' in data) || data.accountStatus in ['Active', 'Suspended', 'Deactivated'])
+        && (!('agencyId' in data) || (data.agencyId is string && data.agencyId.size() <= 128))
+        && (!('emergencyContactName' in data) || (data.emergencyContactName is string && data.emergencyContactName.size() <= 120))
+        && (!('emergencyContactPhone' in data) || (data.emergencyContactPhone is string && data.emergencyContactPhone.size() <= 30))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAgency(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'businessName', 'ownerName', 'officialPhone', 'verificationStatus', 'contactVerified', 'isDemoData', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerUid', 'businessName', 'ownerName', 'officialPhone', 'whatsappNumber', 'helplineNumber', 'emergencyPhone', 'operatingHours', 'contactAvailability', 'city', 'verificationStatus', 'contactVerified', 'isDemoData', 'subscriptionTier', 'rating', 'reviewCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 120
+        && data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 120
+        && data.officialPhone is string && data.officialPhone.size() >= 5 && data.officialPhone.size() <= 30
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 30))
+        && (!('helplineNumber' in data) || (data.helplineNumber is string && data.helplineNumber.size() <= 30))
+        && (!('emergencyPhone' in data) || (data.emergencyPhone is string && data.emergencyPhone.size() <= 30))
+        && (!('operatingHours' in data) || (data.operatingHours is string && data.operatingHours.size() <= 100))
+        && (!('contactAvailability' in data) || (data.contactAvailability is string && data.contactAvailability.size() <= 120))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 80))
+        && data.verificationStatus in ['Pending', 'Approved', 'Rejected', 'Suspended', 'DocsRequested']
+        && data.contactVerified is bool
+        && data.isDemoData is bool
+        && (!('subscriptionTier' in data) || data.subscriptionTier in ['Standard', 'Premium'])
+        && (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5))
+        && (!('reviewCount' in data) || (data.reviewCount is int && data.reviewCount >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAgencyPrivate(data) {
+      return data.keys().hasAll(['agencyId', 'ownerUid', 'businessEmail', 'businessAddress', 'updatedAt'])
+        && data.keys().hasOnly(['agencyId', 'ownerUid', 'businessEmail', 'businessAddress', 'registrationNumber', 'documentSummary', 'adminReviewNote', 'updatedAt'])
+        && isValidId(data.agencyId)
+        && isValidId(data.ownerUid)
+        && data.businessEmail is string && data.businessEmail.size() <= 200
+        && data.businessAddress is string && data.businessAddress.size() <= 400
+        && (!('registrationNumber' in data) || (data.registrationNumber is string && data.registrationNumber.size() <= 100))
+        && (!('documentSummary' in data) || (data.documentSummary is string && data.documentSummary.size() <= 500))
+        && (!('adminReviewNote' in data) || (data.adminReviewNote is string && data.adminReviewNote.size() <= 500))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTrip(data) {
+      return data.keys().hasAll(['id', 'agencyId', 'ownerUid', 'agencyName', 'title', 'destinationId', 'destinationName', 'category', 'durationType', 'pricePerPerson', 'departureDate', 'totalSeats', 'availableSeats', 'approvalStatus', 'tripStatus', 'isDemoData', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'agencyId', 'ownerUid', 'agencyName', 'title', 'destinationId', 'destinationName', 'category', 'durationType', 'durationLabel', 'pricePerPerson', 'departureCity', 'departureLocation', 'departureDate', 'returnDate', 'departureTime', 'returnTime', 'totalSeats', 'availableSeats', 'transportDetails', 'busInfo', 'accommodationDetails', 'foodInfo', 'cancellationPolicy', 'imageUrl', 'pickupPoints', 'itinerary', 'activities', 'inclusions', 'exclusions', 'isFeatured', 'isDemoData', 'approvalStatus', 'tripStatus', 'rating', 'reviewCount', 'bookingCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.agencyId)
+        && isValidId(data.ownerUid)
+        && data.agencyName is string && data.agencyName.size() >= 2 && data.agencyName.size() <= 120
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && isValidId(data.destinationId)
+        && data.destinationName is string && data.destinationName.size() >= 2 && data.destinationName.size() <= 80
+        && data.category in ['Trekking', 'Camping', 'Adventure', 'Sightseeing', 'Group Tours', 'Weekend Trips']
+        && data.durationType in ['One-day', 'Weekend', 'Multi-day']
+        && (!('durationLabel' in data) || (data.durationLabel is string && data.durationLabel.size() <= 40))
+        && data.pricePerPerson is number && data.pricePerPerson > 0 && data.pricePerPerson <= 250000
+        && (!('departureCity' in data) || (data.departureCity is string && data.departureCity.size() <= 80))
+        && (!('departureLocation' in data) || (data.departureLocation is string && data.departureLocation.size() <= 140))
+        && data.departureDate is string && data.departureDate.size() <= 32
+        && (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 32))
+        && (!('departureTime' in data) || (data.departureTime is string && data.departureTime.size() <= 32))
+        && (!('returnTime' in data) || (data.returnTime is string && data.returnTime.size() <= 32))
+        && data.totalSeats is int && data.totalSeats >= 1 && data.totalSeats <= 500
+        && data.availableSeats is int && data.availableSeats >= 0 && data.availableSeats <= data.totalSeats
+        && (!('transportDetails' in data) || (data.transportDetails is string && data.transportDetails.size() <= 300))
+        && (!('busInfo' in data) || (data.busInfo is string && data.busInfo.size() <= 200))
+        && (!('accommodationDetails' in data) || (data.accommodationDetails is string && data.accommodationDetails.size() <= 300))
+        && (!('foodInfo' in data) || (data.foodInfo is string && data.foodInfo.size() <= 300))
+        && (!('cancellationPolicy' in data) || (data.cancellationPolicy is string && data.cancellationPolicy.size() <= 400))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 300))
+        && (!('pickupPoints' in data) || isValidBoundedStringList(data.pickupPoints, 10))
+        && (!('itinerary' in data) || isValidBoundedStringList(data.itinerary, 12))
+        && (!('activities' in data) || isValidBoundedStringList(data.activities, 12))
+        && (!('inclusions' in data) || isValidBoundedStringList(data.inclusions, 12))
+        && (!('exclusions' in data) || isValidBoundedStringList(data.exclusions, 12))
+        && (!('isFeatured' in data) || data.isFeatured is bool)
+        && data.isDemoData is bool
+        && data.approvalStatus in ['Pending', 'Approved', 'Rejected', 'Removed']
+        && data.tripStatus in ['Upcoming', 'Started', 'Completed', 'Cancelled']
+        && (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5))
+        && (!('reviewCount' in data) || (data.reviewCount is int && data.reviewCount >= 0))
+        && (!('bookingCount' in data) || (data.bookingCount is int && data.bookingCount >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['id', 'bookingCode', 'tripId', 'agencyId', 'agencyOwnerUid', 'travellerUid', 'travellerName', 'travellerPhone', 'travellerEmail', 'seatCount', 'grossAmount', 'paymentStatus', 'bookingStatus', 'refundStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'bookingCode', 'tripId', 'agencyId', 'agencyOwnerUid', 'travellerUid', 'travellerName', 'travellerPhone', 'travellerEmail', 'tripTitle', 'destinationName', 'departureDate', 'pickupPoint', 'seatCount', 'travellerNames', 'couponCode', 'grossAmount', 'discountAmount', 'platformCommission', 'paymentFee', 'netAgencyRevenue', 'paymentStatus', 'paymentRef', 'bookingStatus', 'refundStatus', 'cancellationReason', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.bookingCode is string && data.bookingCode.size() >= 4 && data.bookingCode.size() <= 40
+        && isValidId(data.tripId)
+        && isValidId(data.agencyId)
+        && isValidId(data.agencyOwnerUid)
+        && isValidId(data.travellerUid)
+        && data.travellerName is string && data.travellerName.size() >= 1 && data.travellerName.size() <= 120
+        && data.travellerPhone is string && data.travellerPhone.size() >= 5 && data.travellerPhone.size() <= 30
+        && data.travellerEmail is string && data.travellerEmail.size() <= 200
+        && (!('tripTitle' in data) || (data.tripTitle is string && data.tripTitle.size() <= 140))
+        && (!('destinationName' in data) || (data.destinationName is string && data.destinationName.size() <= 80))
+        && (!('departureDate' in data) || (data.departureDate is string && data.departureDate.size() <= 32))
+        && (!('pickupPoint' in data) || (data.pickupPoint is string && data.pickupPoint.size() <= 140))
+        && data.seatCount is int && data.seatCount >= 1 && data.seatCount <= 20
+        && (!('travellerNames' in data) || isValidBoundedStringList(data.travellerNames, 20))
+        && (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() <= 40))
+        && data.grossAmount is number && data.grossAmount >= 0
+        && (!('discountAmount' in data) || (data.discountAmount is number && data.discountAmount >= 0))
+        && (!('platformCommission' in data) || (data.platformCommission is number && data.platformCommission >= 0))
+        && (!('paymentFee' in data) || (data.paymentFee is number && data.paymentFee >= 0))
+        && (!('netAgencyRevenue' in data) || (data.netAgencyRevenue is number && data.netAgencyRevenue >= 0))
+        && data.paymentStatus in ['Paid', 'Pending', 'Refunded']
+        && (!('paymentRef' in data) || (data.paymentRef is string && data.paymentRef.size() <= 80))
+        && data.bookingStatus in ['Confirmed', 'Cancelled', 'RefundRequested', 'Refunded']
+        && data.refundStatus in ['None', 'Requested', 'Processed']
+        && (!('cancellationReason' in data) || (data.cancellationReason is string && data.cancellationReason.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSosRequest(data) {
+      return data.keys().hasAll(['id', 'sosCode', 'bookingId', 'tripId', 'agencyId', 'agencyOwnerUid', 'travellerUid', 'gpsStatus', 'status', 'agencyNotified', 'supportNotified', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'sosCode', 'bookingId', 'tripId', 'agencyId', 'agencyOwnerUid', 'travellerUid', 'travellerName', 'travellerPhone', 'tripTitle', 'destinationName', 'gpsStatus', 'latitude', 'longitude', 'actionsTaken', 'status', 'agencyNotified', 'supportNotified', 'notificationStatusNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.sosCode is string && data.sosCode.size() >= 4 && data.sosCode.size() <= 40
+        && isValidId(data.bookingId)
+        && isValidId(data.tripId)
+        && isValidId(data.agencyId)
+        && isValidId(data.agencyOwnerUid)
+        && isValidId(data.travellerUid)
+        && (!('travellerName' in data) || (data.travellerName is string && data.travellerName.size() <= 120))
+        && (!('travellerPhone' in data) || (data.travellerPhone is string && data.travellerPhone.size() <= 30))
+        && (!('tripTitle' in data) || (data.tripTitle is string && data.tripTitle.size() <= 140))
+        && (!('destinationName' in data) || (data.destinationName is string && data.destinationName.size() <= 80))
+        && data.gpsStatus in ['Captured', 'Denied', 'Unavailable']
+        && (!('latitude' in data) || data.latitude is number)
+        && (!('longitude' in data) || data.longitude is number)
+        && (!('actionsTaken' in data) || isValidBoundedStringList(data.actionsTaken, 10))
+        && data.status in ['Active', 'Acknowledged', 'Resolved']
+        && data.agencyNotified is bool
+        && data.supportNotified is bool
+        && (!('notificationStatusNote' in data) || (data.notificationStatusNote is string && data.notificationStatusNote.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmergencyAuditLog(data) {
+      return data.keys().hasAll(['id', 'sosId', 'actorUid', 'action', 'createdAt'])
+        && data.keys().hasOnly(['id', 'sosId', 'actorUid', 'actorEmail', 'action', 'note', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.sosId)
+        && isValidId(data.actorUid)
+        && (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 200))
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 120
+        && (!('note' in data) || (data.note is string && data.note.size() <= 400))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll(['id', 'ticketCode', 'travellerUid', 'travellerEmail', 'category', 'subject', 'description', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ticketCode', 'travellerUid', 'travellerEmail', 'reporterRole', 'agencyName', 'bookingId', 'category', 'subject', 'description', 'status', 'resolutionNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.ticketCode is string && data.ticketCode.size() <= 40
+        && isValidId(data.travellerUid)
+        && data.travellerEmail is string && data.travellerEmail.size() <= 200
+        && (!('reporterRole' in data) || data.reporterRole in ['traveller', 'operator'])
+        && (!('agencyName' in data) || (data.agencyName is string && data.agencyName.size() <= 120))
+        && (!('bookingId' in data) || (data.bookingId is string && data.bookingId.size() <= 128))
+        && data.category in ['Booking', 'Payment', 'Agency Complaint', 'Cancellation', 'Refund', 'Emergency Coordination']
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 140
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 1000
+        && data.status in ['Open', 'InProgress', 'Resolved']
+        && (!('resolutionNote' in data) || (data.resolutionNote is string && data.resolutionNote.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminActivityLog(data) {
+      return data.keys().hasAll(['id', 'adminUid', 'adminEmail', 'action', 'targetType', 'targetId', 'details', 'createdAt'])
+        && data.keys().hasOnly(['id', 'adminUid', 'adminEmail', 'action', 'targetType', 'targetId', 'details', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.adminUid)
+        && data.adminEmail is string && data.adminEmail.size() <= 200
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 120
+        && data.targetType in ['traveller', 'operator', 'trip', 'booking', 'complaint', 'config', 'sos']
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128
+        && data.details is string && data.details.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['id', 'tripId', 'agencyId', 'travellerUid', 'travellerName', 'rating', 'comment', 'isDemoData', 'createdAt'])
+        && data.keys().hasOnly(['id', 'tripId', 'agencyId', 'travellerUid', 'travellerName', 'rating', 'comment', 'isDemoData', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.tripId)
+        && isValidId(data.agencyId)
+        && isValidId(data.travellerUid)
+        && data.travellerName is string && data.travellerName.size() >= 1 && data.travellerName.size() <= 100
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 3 && data.comment.size() <= 600
+        && data.isDemoData is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWishlist(data) {
+      return data.keys().hasAll(['id', 'travellerUid', 'tripId', 'createdAt'])
+        && data.keys().hasOnly(['id', 'travellerUid', 'tripId', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.travellerUid)
+        && isValidId(data.tripId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPlatformConfig(data) {
+      return data.keys().hasAll(['id', 'travelhubSupportNumber', 'emergencyServicesNumber', 'commissionPercent', 'paymentFeePercent', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'travelhubSupportNumber', 'emergencyServicesNumber', 'commissionPercent', 'paymentFeePercent', 'updatedAt'])
+        && isValidId(data.id)
+        && data.travelhubSupportNumber is string && data.travelhubSupportNumber.size() >= 3 && data.travelhubSupportNumber.size() <= 30
+        && data.emergencyServicesNumber is string && data.emergencyServicesNumber.size() >= 2 && data.emergencyServicesNumber.size() <= 20
+        && data.commissionPercent is number && data.commissionPercent >= 0 && data.commissionPercent <= 40
+        && data.paymentFeePercent is number && data.paymentFeePercent >= 0 && data.paymentFeePercent <= 10
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connection check document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // User Profiles (PII protected)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isEmailVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && (!('accountStatus' in incoming()) || incoming().accountStatus == 'Active')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role in ['traveller', 'operator'] || isBootstrapAdminEmail());
+      allow update: if isEmailVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            isOwner(userId)
+            && incoming().role in ['traveller', 'operator']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'role', 'agencyId', 'emergencyContactName', 'emergencyContactPhone', 'updatedAt'])
+          )
+        );
+    }
+
+    // Admin registry
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isBootstrapAdminEmail()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidAdminMarker(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time;
+    }
+
+    // Public Agency Storefront & Contacts
+    match /agencies/{agencyId} {
+      allow get: if isValidId(agencyId) && (
+        existing().verificationStatus == 'Approved' ||
+        (isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin()))
+      );
+      allow list: if resource.data.verificationStatus == 'Approved' ||
+        (isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin()));
+      allow create: if isEmailVerified()
+        && isValidId(agencyId)
+        && isValidAgency(incoming())
+        && incoming().id == agencyId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (incoming().verificationStatus == 'Pending' && incoming().contactVerified == false && incoming().isDemoData == false));
+      allow update: if isEmailVerified()
+        && isValidId(agencyId)
+        && isValidAgency(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().isDemoData == existing().isDemoData
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid
+            && incoming().verificationStatus == existing().verificationStatus
+            && incoming().contactVerified == existing().contactVerified
+            && incoming().diff(existing()).affectedKeys().hasOnly(['businessName', 'ownerName', 'officialPhone', 'whatsappNumber', 'helplineNumber', 'emergencyPhone', 'operatingHours', 'contactAvailability', 'city', 'updatedAt'])
+          )
+        );
+
+      // Private Agency Compliance Documents
+      match /private/{docId} {
+        allow get: if isValidId(agencyId) && isValidId(docId) && isSignedIn() && (
+          get(/databases/$(database)/documents/agencies/$(agencyId)).data.ownerUid == request.auth.uid || isAdmin()
+        );
+        allow create, update: if isEmailVerified()
+          && isValidId(agencyId)
+          && isValidId(docId)
+          && isValidAgencyPrivate(incoming())
+          && incoming().agencyId == agencyId
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() || (
+              get(/databases/$(database)/documents/agencies/$(agencyId)).data.ownerUid == request.auth.uid
+              && incoming().ownerUid == request.auth.uid
+            )
+          );
+      }
+    }
+
+    // Trips Catalog & Status Workflow
+    match /trips/{tripId} {
+      allow get: if isValidId(tripId) && (
+        existing().approvalStatus == 'Approved' ||
+        (isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin()))
+      );
+      allow list: if resource.data.approvalStatus == 'Approved' ||
+        (isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin()));
+      allow create: if isEmailVerified()
+        && isValidId(tripId)
+        && isValidTrip(incoming())
+        && incoming().id == tripId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/agencies/$(incoming().agencyId))
+        && (
+          isAdmin() || (
+            get(/databases/$(database)/documents/agencies/$(incoming().agencyId)).data.ownerUid == request.auth.uid
+            && get(/databases/$(database)/documents/agencies/$(incoming().agencyId)).data.verificationStatus == 'Approved'
+            && incoming().approvalStatus == 'Pending'
+            && incoming().tripStatus == 'Upcoming'
+            && incoming().isDemoData == false
+          )
+        );
+      allow update: if isEmailVerified()
+        && isValidId(tripId)
+        && isValidTrip(incoming())
+        && incoming().id == existing().id
+        && incoming().agencyId == existing().agencyId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().isDemoData == existing().isDemoData
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            // Action: Owner manages trip details, seats, or official trip status
+            existing().ownerUid == request.auth.uid
+            && incoming().approvalStatus == existing().approvalStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'pricePerPerson', 'departureDate', 'returnDate', 'departureTime', 'returnTime', 'totalSeats', 'availableSeats', 'transportDetails', 'busInfo', 'accommodationDetails', 'foodInfo', 'cancellationPolicy', 'pickupPoints', 'itinerary', 'activities', 'inclusions', 'exclusions', 'tripStatus', 'updatedAt'])
+          ) ||
+          (
+            // Action: Traveller reserves seats during confirmed booking
+            existing().approvalStatus == 'Approved'
+            && existing().tripStatus == 'Upcoming'
+            && incoming().availableSeats < existing().availableSeats
+            && incoming().availableSeats >= 0
+            && incoming().diff(existing()).affectedKeys().hasOnly(['availableSeats', 'bookingCount', 'updatedAt'])
+          )
+        );
+    }
+
+    // Bookings (PII isolated to Traveller, Agency Owner, and Admin)
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isSignedIn() && (
+        existing().travellerUid == request.auth.uid ||
+        existing().agencyOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.travellerUid == request.auth.uid ||
+        resource.data.agencyOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isEmailVerified()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().id == bookingId
+        && incoming().travellerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (incoming().bookingStatus == 'Confirmed' && incoming().refundStatus == 'None'))
+        && exists(/databases/$(database)/documents/trips/$(incoming().tripId))
+        && get(/databases/$(database)/documents/trips/$(incoming().tripId)).data.approvalStatus == 'Approved';
+      allow update: if isEmailVerified()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().id == existing().id
+        && incoming().tripId == existing().tripId
+        && incoming().travellerUid == existing().travellerUid
+        && incoming().agencyOwnerUid == existing().agencyOwnerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            // Action: Traveller cancels / requests refund while not already refunded
+            existing().travellerUid == request.auth.uid
+            && existing().bookingStatus != 'Refunded'
+            && incoming().bookingStatus in ['Cancelled', 'RefundRequested']
+            && incoming().refundStatus == 'Requested'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['bookingStatus', 'refundStatus', 'cancellationReason', 'updatedAt'])
+          ) ||
+          (
+            // Action: Agency owner updates booking / refund status
+            existing().agencyOwnerUid == request.auth.uid
+            && existing().bookingStatus != 'Refunded'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['bookingStatus', 'refundStatus', 'paymentStatus', 'updatedAt'])
+          )
+        );
+    }
+
+    // Emergency SOS Requests (Strictly gated on Started tripStatus)
+    match /sos_requests/{sosId} {
+      allow get: if isValidId(sosId) && isSignedIn() && (
+        existing().travellerUid == request.auth.uid ||
+        existing().agencyOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.travellerUid == request.auth.uid ||
+        resource.data.agencyOwnerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isEmailVerified()
+        && isValidId(sosId)
+        && isValidSosRequest(incoming())
+        && incoming().id == sosId
+        && incoming().travellerUid == request.auth.uid
+        && incoming().status == 'Active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/trips/$(incoming().tripId))
+        && get(/databases/$(database)/documents/trips/$(incoming().tripId)).data.tripStatus == 'Started'
+        && exists(/databases/$(database)/documents/bookings/$(incoming().bookingId))
+        && get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.travellerUid == request.auth.uid;
+      allow update: if isEmailVerified()
+        && isValidId(sosId)
+        && isValidSosRequest(incoming())
+        && incoming().id == existing().id
+        && incoming().bookingId == existing().bookingId
+        && incoming().tripId == existing().tripId
+        && incoming().travellerUid == existing().travellerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            // Action: Traveller logs contact actions taken during active SOS
+            existing().travellerUid == request.auth.uid
+            && existing().status != 'Resolved'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['actionsTaken', 'updatedAt'])
+          ) ||
+          (
+            // Action: Agency acknowledges or resolves SOS
+            existing().agencyOwnerUid == request.auth.uid
+            && existing().status != 'Resolved'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+    }
+
+    // Emergency Audit Logs
+    match /emergency_audit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isEmailVerified()
+        && isValidId(logId)
+        && isValidEmergencyAuditLog(incoming())
+        && incoming().id == logId
+        && incoming().actorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (isAdmin() || exists(/databases/$(database)/documents/sos_requests/$(incoming().sosId)));
+    }
+
+    // Support Tickets
+    match /support_tickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && (existing().travellerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.travellerUid == request.auth.uid || isAdmin());
+      allow create: if isEmailVerified()
+        && isValidId(ticketId)
+        && isValidSupportTicket(incoming())
+        && incoming().id == ticketId
+        && incoming().travellerUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isEmailVerified()
+        && isValidId(ticketId)
+        && isValidSupportTicket(incoming())
+        && incoming().id == existing().id
+        && incoming().travellerUid == existing().travellerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+    }
+
+    // Trip Reviews
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && existing().rating >= 1;
+      allow list: if resource.data.rating >= 1;
+      allow create: if isEmailVerified()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().id == reviewId
+        && incoming().travellerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (isAdmin() || incoming().isDemoData == false);
+    }
+
+    // Traveller Wishlists
+    match /wishlists/{wishlistId} {
+      allow get: if isValidId(wishlistId) && isSignedIn() && existing().travellerUid == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.travellerUid == request.auth.uid;
+      allow create: if isEmailVerified()
+        && isValidId(wishlistId)
+        && isValidWishlist(incoming())
+        && incoming().id == wishlistId
+        && incoming().travellerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow delete: if isValidId(wishlistId) && isSignedIn() && existing().travellerUid == request.auth.uid;
+    }
+
+    // Global Platform Config (Support & Emergency numbers, Commission %)
+    match /platform_config/{configId} {
+      allow get: if configId == 'global';
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && configId == 'global'
+        && isValidPlatformConfig(incoming())
+        && incoming().id == 'global'
+        && incoming().updatedAt == request.time;
+    }
+
+    // Administrator Activity Audit Logs (Admin-only immutable trail)
+    match /admin_activity_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidAdminActivityLog(incoming())
+        && incoming().id == logId
+        && incoming().adminUid == request.auth.uid
+        && incoming().createdAt == request.time;
+    }
+  }
+}

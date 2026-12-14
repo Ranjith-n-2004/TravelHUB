@@ -1,0 +1,6 @@
+{
+  "name": "TravelHub",
+  "description": "Multi-vendor travel discovery, comparison, and booking marketplace connecting travellers in Bengaluru with tour operators across Karnataka and South India.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
